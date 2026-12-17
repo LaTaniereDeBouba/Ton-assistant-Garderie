@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ton Assistant Garderie">
+<meta name="apple-mobile-web-app-title" content="Assistant Garderie">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -32,15 +32,17 @@ body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 #app{max-width:600px;margin:0 auto;min-height:100vh}
 a{color:inherit}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.sm{width:18px;height:18px;vertical-align:-4px}
 header.bar{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;gap:6px;
   padding:calc(8px + env(safe-area-inset-top)) 10px 8px;min-height:56px}
 header.bar h1{font-size:19px;margin:0 0 0 6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
 header.bar .sub{font-size:12px;opacity:.8;font-weight:500;margin-left:6px}
-.hbtn{background:none;border:0;color:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;text-decoration:none}
+.hbtn{background:none;border:0;color:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:800;font-size:20px}
 .hbtn:active{background:rgba(255,255,255,.18)}
 main{padding:12px 12px 24px}
 h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 4px 8px;font-weight:700;display:flex;align-items:center;gap:6px}
 h2.sec.ok{color:var(--ok)} h2.sec.no{color:var(--no)} h2.sec.warn{color:var(--warn)}
+h2.sec .gs{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;opacity:.85}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
 .list>*{border-top:1px solid var(--line)} .list>*:first-child{border-top:0}
 .row{display:flex;align-items:center;gap:12px;padding:12px 12px;min-height:60px;text-decoration:none;color:inherit;background:none;width:100%;border-left:0;border-right:0;border-bottom:0;font:inherit;text-align:left}
@@ -51,11 +53,10 @@ h2.sec.ok{color:var(--ok)} h2.sec.no{color:var(--no)} h2.sec.warn{color:var(--wa
 .row .s2{font-size:13px;color:var(--muted);font-style:italic;margin-top:2px}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;color:#fff}
 .av.ok{background:var(--ok-bg);color:var(--ok)} .av.no{background:var(--no-bg);color:var(--no)} .av.ex{background:var(--warn-bg);color:var(--warn)}
-.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);text-decoration:none;flex:none;border:0;cursor:pointer}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);text-decoration:none;flex:none;border:0;cursor:pointer;font-size:18px}
 .icon-btn+.icon-btn{margin-left:-4px}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.no{background:var(--no-bg);color:var(--no)} .badge.warn{background:var(--warn-bg);color:var(--warn)}
-.badge.mut{background:var(--line);color:var(--muted)}
 .chev{color:var(--muted);opacity:.6}
 .search{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;background:var(--bg);margin:-12px -12px 0;padding:12px 12px 6px}
 .search .box{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 10px;box-shadow:var(--shadow)}
@@ -63,27 +64,30 @@ h2.sec.ok{color:var(--ok)} h2.sec.no{color:var(--no)} h2.sec.warn{color:var(--wa
 .search input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:13px 0;color:var(--ink);outline:none;min-width:0}
 .search .clear{border:0;background:none;color:var(--muted);font-size:22px;width:36px;height:36px;cursor:pointer}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;align-items:center}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
 .chip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.mini{display:flex;flex:none;background:var(--line);border-radius:99px;padding:3px}
+.mini button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;color:var(--muted);cursor:pointer}
+.mini button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .alert{border-radius:var(--r);padding:12px 14px;margin:12px 0;border:1px solid}
 .alert.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
 .alert.no{background:var(--no-bg);color:var(--no);border-color:transparent}
 .alert.info{background:var(--brand-soft);color:var(--ink);border-color:transparent}
-.alert b{font-weight:700}
-.alert a{font-weight:700}
+.alert b{font-weight:700} .alert a{font-weight:700}
+.alert.install{display:flex;align-items:center;gap:10px;cursor:pointer}
+.alert.install .x{margin-left:auto;border:0;background:none;font-size:22px;color:var(--muted);width:36px;height:36px;cursor:pointer;flex:none}
 .hero{display:flex;align-items:center;gap:14px;padding:16px 4px 4px}
 .hero .av{width:60px;height:60px;font-size:21px}
 .hero .n{font-size:22px;font-weight:700;line-height:1.2}
 .hero .c{color:var(--muted);font-weight:600;margin-top:2px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--card);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;text-decoration:none;margin-top:10px}
+  background:var(--card);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;text-decoration:none;margin-top:10px;text-align:center}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .btn.danger{color:var(--no);border-color:var(--no-bg);background:var(--card)}
 .btn.ghost{border-style:dashed;color:var(--brand);background:transparent}
 .btn:active{filter:brightness(.95)}
-.btns{display:flex;gap:8px} .btns .btn{flex:1}
 .fab{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;background:var(--brand);color:var(--brand-ink);
   display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;z-index:6}
 .fab svg.i{width:28px;height:28px}
@@ -93,8 +97,8 @@ nav.tabs a{flex:1;max-width:200px;display:flex;flex-direction:column;align-items
 nav.tabs a.on{color:var(--brand)}
 nav.tabs .dot{position:absolute;top:5px;left:calc(50% + 8px);background:var(--no);color:#fff;font-size:10px;border-radius:99px;padding:1px 5px;font-weight:700}
 form .f{margin:0 0 14px}
-form label.l{display:block;font-size:14px;font-weight:650;margin:0 0 6px 2px}
-form .hint{font-size:13px;color:var(--muted);margin:4px 2px 0}
+label.l{display:block;font-size:14px;font-weight:650;margin:0 0 6px 2px}
+.hint{font-size:13px;color:var(--muted);margin:5px 2px 0;line-height:1.35}
 input.in,select.in,textarea.in{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
 select.in{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
 input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--brand)}
@@ -109,7 +113,8 @@ textarea.in{min-height:84px;resize:vertical}
 .checks input{width:22px;height:22px;accent-color:var(--brand);flex:none}
 fieldset{border:0;margin:0;padding:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 2px;margin-bottom:14px}
-.panel>h3{margin:0 0 12px;font-size:16px}
+.panel>h3{margin:0 0 6px;font-size:16px}
+.panel>p.hint{margin:0 0 12px}
 .empty{text-align:center;color:var(--muted);padding:36px 16px}
 .empty .big{font-size:44px;margin-bottom:6px}
 .muted{color:var(--muted)} .small{font-size:14px}
@@ -122,9 +127,25 @@ details.past summary::before{content:"▸ "} details.past[open] summary::before{
 .lock input{max-width:220px;text-align:center;font-size:28px;letter-spacing:.4em;margin:18px 0 8px}
 .lock .btn{max-width:220px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:#1d2421;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center}
-.mapt{width:100%;border-collapse:collapse;font-size:15px} .mapt td{padding:6px 4px;vertical-align:middle} .mapt input.in{padding:9px;font-size:16px}
-.mapt td.cb{text-align:center} .mapt td.cb input{width:22px;height:22px;accent-color:var(--no)}
+.mapt{width:100%;border-collapse:collapse;font-size:15px} .mapt td{padding:6px 4px;vertical-align:middle} .mapt select.in{padding:9px 30px 9px 9px;font-size:16px}
 .cnt{font-size:13px;color:var(--muted);font-weight:600;margin-left:auto;text-transform:none;letter-spacing:0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fi .15s}
+.sh{background:var(--card);color:var(--ink);width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:su .2s}
+.sh h2{margin:0 0 10px;font-size:20px}
+.sh p,.sh li{line-height:1.45}
+@keyframes fi{from{opacity:0}} @keyframes su{from{transform:translateY(40px)}}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:12px 0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.kbd{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:8px;padding:1px 7px;font-weight:700;background:var(--bg);white-space:nowrap}
+.help details{border-top:1px solid var(--line)} .help details:first-child{border-top:0}
+.help summary{padding:14px;font-weight:650;cursor:pointer;list-style:none;display:flex;gap:8px}
+.help summary::after{content:"▸";margin-left:auto;color:var(--muted)} .help details[open] summary::after{content:"▾"}
+.help .bd{padding:0 14px 14px;line-height:1.5}
+.help .bd p{margin:0 0 10px}
+.pv{width:100%;border-collapse:collapse;font-size:13px} .pv th,.pv td{padding:6px 6px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+.pv th{color:var(--muted);font-weight:700;border-top:0} .pv tr.upd td{color:var(--muted)}
+.pvw{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -139,11 +160,21 @@ details.past summary::before{content:"▸ "} details.past[open] summary::before{
 /* ================= Données ================= */
 const KEY='garderie.data.v1', ARCH='garderie.archives.v1', PINK='garderie.pin.v1';
 const RELATIONS=['Mère','Père','Grand-mère','Grand-père','Belle-mère','Beau-père','Tante','Oncle','Frère / sœur majeur(e)','Cousin(e)','Nounou / assistante maternelle','Voisin(e)','Parent d’un autre enfant','Ami(e) de la famille','Autre'];
-const CLASS_ORDER=['TPS','PS','MS','GS','CP','CE1','CE2','CM1','CM2','6E','5E','4E','3E'];
+const LEVELS=['TPS','PS','MS','GS','CP','CE1','CE2','CM1','CM2'];
+const LEVEL_NAMES={TPS:'Toute petite section',PS:'Petite section',MS:'Moyenne section',GS:'Grande section',CP:'Cours préparatoire',CE1:'Cours élémentaire 1',CE2:'Cours élémentaire 2',CM1:'Cours moyen 1',CM2:'Cours moyen 2'};
+const CLASSES=[];['I','II','III'].forEach(r=>'ABCDEFGHIJ'.split('').forEach(l=>CLASSES.push(r+l)));
 
 function defaultYear(){const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?`${y}-${y+1}`:`${y-1}-${y}`}
-function emptyDb(){return{app:'sortie-garderie',version:1,schoolYear:defaultYear(),children:[],people:[],links:[],exceptions:[],lastBackup:null,updatedAt:Date.now()}}
+function emptyDb(){return{app:'sortie-garderie',version:2,schoolYear:defaultYear(),children:[],people:[],links:[],exceptions:[],lastBackup:null,updatedAt:Date.now()}}
 function validDb(d){return d&&Array.isArray(d.children)&&Array.isArray(d.people)&&Array.isArray(d.links)&&Array.isArray(d.exceptions)}
+/* v1 → v2 : l'ancien champ « classe » contenait le niveau (CP, CE1…) */
+function migrate(d){
+  d.children.forEach(c=>{
+    if(c.level===undefined){const lv=normLevel(c.className);if(LEVELS.includes(lv)){c.level=lv;c.className=''}else c.level=''}
+    if(c.teacher===undefined)c.teacher='';
+  });
+  d.version=2;return d;
+}
 let db=null;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!validDb(db))db=emptyDb();
@@ -169,7 +200,6 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const todayStr=()=>ymd(new Date());
 function fmtDate(s,o){if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-const fmtShort=s=>fmtDate(s,{weekday:'short',day:'numeric',month:'short'});
 function relDay(s){const t=todayStr();if(s===t)return"Aujourd’hui";const d=new Date();d.setDate(d.getDate()+1);if(s===ymd(d))return'Demain';const y=new Date();y.setDate(y.getDate()-1);if(s===ymd(y))return'Hier';return fmtDate(s,{weekday:'long',day:'numeric',month:'long'})}
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const fullName=o=>o?`${o.firstName||''} ${(o.lastName||'').toUpperCase()}`.trim():'?';
@@ -177,11 +207,22 @@ const initials=o=>((o.firstName||'')[0]||'')+((o.lastName||'')[0]||'')||'?';
 const getChild=id=>db.children.find(c=>c.id===id);
 const getPerson=id=>db.people.find(p=>p.id===id);
 const byName=(a,b)=>(a.lastName||'').localeCompare(b.lastName||'','fr',{sensitivity:'base'})||(a.firstName||'').localeCompare(b.firstName||'','fr',{sensitivity:'base'});
-function classRank(c){const u=norm(c).toUpperCase().replace(/[\s\-_.]/g,'');let best=99,len=0;CLASS_ORDER.forEach((k,i)=>{if(u.startsWith(k)&&k.length>len){best=i;len=k.length}});return best}
+function normLevel(s){const u=norm(s).toUpperCase().replace(/[\s.\-_]/g,'');
+  const words={TOUTEPETITESECTION:'TPS',PETITESECTION:'PS',MOYENNESECTION:'MS',GRANDESECTION:'GS'};return words[u]||u}
+function normClass(s){const t=String(s??'').trim();const m=t.toUpperCase().replace(/[\s.\-_]/g,'').match(/^(I{1,3})([A-Z])$/);return m?m[1]+m[2]:t}
+const isRomanClass=s=>/^I{1,3}[A-Z]$/.test(normClass(s));
+function classRank(c){const m=normClass(c).match(/^(I{1,3})([A-Z])$/);if(m)return m[1].length*100+m[2].charCodeAt(0);return c?5000:9999}
 const classSort=(a,b)=>(classRank(a)-classRank(b))||String(a).localeCompare(String(b),'fr',{numeric:true});
+function levelRank(l){const i=LEVELS.indexOf(normLevel(l));return i>-1?i:(l?500:9999)}
+const levelSort=(a,b)=>(levelRank(a)-levelRank(b))||String(a).localeCompare(String(b),'fr',{numeric:true});
 function hue(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h}
-const avatar=c=>`<div class="av" style="background:hsl(${hue(c.className||'x')} 45% 45%)">${esc(initials(c).toUpperCase())}</div>`;
-const allClasses=()=>[...new Set(db.children.map(c=>c.className||''))].sort(classSort);
+const avatar=c=>`<div class="av" style="background:hsl(${hue(c.className||c.level||'x')} 45% 45%)">${esc(initials(c).toUpperCase())}</div>`;
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const allClasses=()=>uniq(db.children.map(c=>c.className)).sort(classSort);
+const allLevels=()=>uniq(db.children.map(c=>c.level)).sort(levelSort);
+const allTeachers=()=>uniq(db.children.map(c=>c.teacher)).sort((a,b)=>a.localeCompare(b,'fr'));
+const childInfo=c=>[c.className,c.level,c.teacher].filter(Boolean).join(' · ');
+function mostCommon(a){const m={};let best='',n=0;a.forEach(x=>{m[x]=(m[x]||0)+1;if(m[x]>n){n=m[x];best=x}});return best}
 const linksOfChild=id=>db.links.filter(l=>l.childId===id).map(l=>({...l,p:getPerson(l.personId)})).filter(x=>x.p).sort((a,b)=>byName(a.p,b.p));
 const linksOfPerson=id=>db.links.filter(l=>l.personId===id).map(l=>({...l,c:getChild(l.childId)})).filter(x=>x.c).sort((a,b)=>byName(a.c,b.c));
 const excName=e=>e.personId&&getPerson(e.personId)?fullName(getPerson(e.personId)):(e.name||'?');
@@ -189,8 +230,18 @@ const excPhone=e=>e.personId&&getPerson(e.personId)?getPerson(e.personId).phone:
 const exOfChild=id=>db.exceptions.filter(e=>e.childId===id);
 const todayEx=()=>db.exceptions.filter(e=>e.date===todayStr());
 const telHref=p=>String(p||'').replace(/[^\d+]/g,'');
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function daysSince(ts){return ts?Math.floor((Date.now()-ts)/864e5):null}
+migrate(db);
+
+/* Appareil */
+const UA=navigator.userAgent;
+const isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(UA);
+const isMobile=isIOS||isAndroid;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const iosBrowser=()=>/CriOS/.test(UA)?'chrome':/FxiOS/.test(UA)?'firefox':/EdgiOS/.test(UA)?'edge':'safari';
+const isSamsung=/SamsungBrowser/i.test(UA);
 
 /* ================= Icônes ================= */
 const ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -208,12 +259,25 @@ const I={
   ban:ic('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
   chev:ic('<path d="m9 18 6-6-6-6"/>'),
   lock:ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
-  user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'),
   alert:ic('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>'),
+  share:ic('<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'),
+  dots:ic('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'),
+  addsq:ic('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),
 };
+const sm=i=>i.replace('class="i"','class="i sm"');
 document.querySelector('[data-tab=home]').innerHTML=I.search+'<span>Recherche</span>';
 document.querySelector('[data-tab=exc]').innerHTML=I.cal+'<span>Exceptions</span>';
 document.querySelector('[data-tab=set]').innerHTML=I.gear+'<span>Réglages</span>';
+
+/* ================= Fenêtre d’information (bas d’écran) ================= */
+function sheet(html,onClose){
+  const o=document.createElement('div');o.className='ov';
+  o.innerHTML=`<div class="sh" role="dialog" aria-modal="true">${html}<button class="btn" data-close>Fermer</button></div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove();onClose&&onClose()};
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close()});
+  return o;
+}
 
 /* ================= Navigation ================= */
 const app=document.getElementById('app');
@@ -223,7 +287,6 @@ function goBack(){if(curDepth>0)history.back();else replaceTo('/')}
 function finish(h){if(curDepth>0)history.back();else replaceTo(h)}
 function finish2(h){if(curDepth>=2)history.go(-2);else replaceTo(h)}
 window.addEventListener('hashchange',render);
-window.addEventListener('popstate',()=>{});
 
 function layout({title,sub,back,body,tab,fab,right}){
   app.innerHTML=`<header class="bar">${back?`<button class="hbtn" onclick="goBack()" aria-label="Retour">${I.back}</button>`:''}
@@ -260,47 +323,59 @@ function render(){
     else if(p[0]==='settings')viewSettings();
     else if(p[0]==='newyear')viewNewYear();
     else if(p[0]==='import-list')viewImportList();
+    else if(p[0]==='help')viewHelp(q.get('s'));
     else replaceTo('/');
   }catch(e){console.error(e);app.innerHTML=`<main><div class="alert no">Erreur : ${esc(e.message)}</div><a class="btn" href="#/">Accueil</a></main>`}
   if(!keepScroll)window.scrollTo(0,0);
 }
 function notFound(){layout({title:'Introuvable',back:true,body:`<div class="empty"><div class="big">🤷</div>Cette fiche n’existe plus.</div><a class="btn" href="#/">Retour à l’accueil</a>`})}
+const helpBtn=s=>`<a class="hbtn" href="#/help${s?'?s='+s:''}" aria-label="Aide">?</a>`;
 
 /* ================= Accueil / Recherche ================= */
-let query='',classFilter=null;
+let query='',filterVal=null,groupBy=localStorage.getItem('garderie.groupBy')||'class';
+const keyOf=c=>groupBy==='level'?(c.level||''):(c.className||'');
+const groupKeys=()=>[...new Set(db.children.map(keyOf))].sort(groupBy==='level'?levelSort:classSort);
+const emptyLabel=()=>groupBy==='level'?'Niveau non renseigné':'Classe non renseignée';
 function viewHome(){
-  const classes=allClasses();
-  if(classFilter!==null&&!classes.includes(classFilter))classFilter=null;
+  const keys=groupKeys();
+  if(filterVal!==null&&!keys.includes(filterVal))filterVal=null;
   const bk=daysSince(db.lastBackup);
   const needBackup=db.children.length&&(bk===null||bk>30);
-  layout({title:'Ton Assistant Garderie',sub:db.schoolYear,tab:'home',
+  const showInstall=!isStandalone()&&localStorage.getItem('garderie.installHint')!=='hidden';
+  layout({title:'Ton Assistant Garderie',sub:db.schoolYear,tab:'home',right:helpBtn(),
     fab:`<a class="fab" href="#/child/new" aria-label="Ajouter un enfant">${I.plus}</a>`,
-    body:`<div class="search"><div class="box">${I.search}<input id="q" type="search" placeholder="Enfant, classe, personne…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(query)}"><button class="clear" id="qc" aria-label="Effacer" ${query?'':'hidden'}>×</button></div>
-      ${classes.length>1?`<div class="chips" id="chips"><button class="chip ${classFilter===null?'on':''}" data-c="">Toutes</button>${classes.map(c=>`<button class="chip ${classFilter===c?'on':''}" data-c="${esc(c)}" data-real="1">${esc(c||'Sans classe')}</button>`).join('')}</div>`:''}</div>
-      ${needBackup?`<div class="alert warn small">${I.alert.replace('class="i"','class="i" style="width:18px;height:18px;vertical-align:-4px"')} Dernière sauvegarde : <b>${bk===null?'jamais':`il y a ${bk} jours`}</b>. <a href="#/settings">Sauvegarder</a></div>`:''}
+    body:`<div class="search"><div class="box">${I.search}<input id="q" type="search" placeholder="Enfant, classe, niveau, maître, adulte…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(query)}"><button class="clear" id="qc" aria-label="Effacer" ${query?'':'hidden'}>×</button></div>
+      ${db.children.length?`<div class="chips" id="chips"><div class="mini" id="gb"><button data-g="class" class="${groupBy==='class'?'on':''}">Classes</button><button data-g="level" class="${groupBy==='level'?'on':''}">Niveaux</button></div>
+        ${keys.length>1?`<button class="chip ${filterVal===null?'on':''}" data-c="">Tous</button>${keys.map(c=>`<button class="chip ${filterVal===c?'on':''}" data-c="${esc(c)}" data-real="1">${esc(c||'?')}</button>`).join('')}`:''}</div>`:''}</div>
+      ${showInstall?`<div class="alert info install small" id="inst">📲 <span><b>Installer l’application sur ce téléphone</b><br>Touchez ici pour savoir comment faire (1 minute).</span><button class="x" id="instx" aria-label="Masquer">×</button></div>`:''}
+      ${needBackup?`<div class="alert warn small">${sm(I.alert)} Dernière sauvegarde : <b>${bk===null?'jamais':`il y a ${bk} jours`}</b>. <a href="#/settings">Sauvegarder</a></div>`:''}
       <div id="results"></div>`});
   const qi=document.getElementById('q');
   qi.addEventListener('input',()=>{query=qi.value;document.getElementById('qc').hidden=!query;drawResults()});
   document.getElementById('qc').onclick=()=>{query='';qi.value='';document.getElementById('qc').hidden=true;drawResults();qi.focus()};
-  document.getElementById('chips')?.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;classFilter=b.dataset.real?b.dataset.c:null;
+  document.getElementById('chips')?.addEventListener('click',e=>{
+    const g=e.target.closest('[data-g]');if(g){groupBy=g.dataset.g;localStorage.setItem('garderie.groupBy',groupBy);filterVal=null;return viewHome()}
+    const b=e.target.closest('.chip');if(!b)return;filterVal=b.dataset.real?b.dataset.c:null;
     document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));drawResults()});
+  const inst=document.getElementById('inst');
+  if(inst){inst.onclick=e=>{if(e.target.id==='instx'){e.stopPropagation();localStorage.setItem('garderie.installHint','hidden');inst.remove();toast('Les explications restent dans Réglages › Installer');return}showInstallSheet()}}
   drawResults();
 }
 function childRow(c){
   const ls=linksOfChild(c.id),ok=ls.filter(l=>l.status!=='no').length,no=ls.filter(l=>l.status==='no').length;
   const ex=exOfChild(c.id).some(e=>e.date===todayStr());
   return `<a class="row tap" href="#/child/${c.id}">${avatar(c)}<div class="main"><div class="t">${esc(fullName(c))}</div>
-    <div class="s">${esc(c.className||'Sans classe')} · ${ok} autorisé${ok>1?'s':''}</div></div>
+    <div class="s">${esc(childInfo(c)||'Classe non renseignée')}</div><div class="s" style="font-size:13px">${ok} personne${ok>1?'s':''} autorisée${ok>1?'s':''}</div></div>
     ${ex?'<span class="badge warn">Exception</span>':''}${no?`<span class="badge no" title="Personne interdite">${no} ⛔</span>`:''}<span class="chev">${I.chev}</span></a>`;
 }
-function personRow(p,extra){
+function personRow(p){
   const ls=linksOfPerson(p.id);
   const ok=ls.filter(l=>l.status!=='no'),no=ls.filter(l=>l.status==='no');
   const anyNo=no.length&&!ok.length;
   return `<div class="row"><div class="av ${anyNo?'no':'ok'}">${esc(initials(p).toUpperCase())}</div><a class="main" href="#/person/${p.id}"><div class="t">${esc(fullName(p))}</div>
     ${ok.length?`<div class="s" style="color:var(--ok)">✓ Peut récupérer : ${ok.map(l=>esc(l.c.firstName)+(l.relation?` <span class="muted">(${esc(l.relation)})</span>`:'')).join(', ')}</div>`:''}
     ${no.length?`<div class="s" style="color:var(--no);font-weight:600">⛔ INTERDIT pour : ${no.map(l=>esc(l.c.firstName)).join(', ')}</div>`:''}
-    ${!ls.length?'<div class="s">Aucun enfant associé</div>':''}${extra||''}</a>${phoneBtns(p.phone,true)}</div>`;
+    ${!ls.length?'<div class="s">Aucun enfant associé</div>':''}</a>${phoneBtns(p.phone,true)}</div>`;
 }
 function phoneBtns(ph,callOnly){const t=telHref(ph);if(!t)return'';return `<a class="icon-btn" href="tel:${esc(t)}" aria-label="Appeler">${I.phone}</a>${callOnly?'':`<a class="icon-btn" href="sms:${esc(t)}" aria-label="SMS">${I.sms}</a>`}`}
 function exRow(e,showChild=true){
@@ -313,27 +388,32 @@ function exRow(e,showChild=true){
 function drawResults(){
   const el=document.getElementById('results');if(!el)return;
   const toks=norm(query).split(/\s+/).filter(Boolean);
+  const classSet=new Set(allClasses().map(norm));
   const match=s=>toks.every(t=>s.includes(t));
-  let kids=db.children.filter(c=>classFilter===null||(c.className||'')===classFilter);
+  let kids=db.children.filter(c=>filterVal===null||keyOf(c)===filterVal);
   let html='';
   if(!db.children.length){
-    el.innerHTML=`<div class="empty"><div class="big">👋</div><b>Bienvenue !</b><br>Commencez par ajouter les enfants de la garderie, puis les personnes autorisées pour chacun.</div>
-      <a class="btn primary" href="#/child/new">${I.plus} Ajouter un enfant</a><a class="btn" href="#/import-list">Importer une liste d’enfants</a><a class="btn" href="#/settings">Restaurer une sauvegarde</a>`;return;
+    el.innerHTML=`<div class="empty"><div class="big">👋</div><b>Bienvenue !</b><br>Commencez par ajouter les enfants de la garderie (un par un, ou toute une liste depuis Excel), puis les personnes autorisées pour chacun.</div>
+      <a class="btn primary" href="#/import-list">📊 Importer une liste (Excel)</a><a class="btn" href="#/child/new">${I.plus} Ajouter un enfant</a><a class="btn" href="#/settings">♻️ Restaurer une sauvegarde</a><a class="btn ghost" href="#/help">❓ Comment ça marche ?</a>`;return;
   }
   if(toks.length){
-    const ck=kids.filter(c=>match(norm(`${c.firstName} ${c.lastName} ${c.className} ${c.lastName} ${c.firstName}`))).sort(byName);
+    /* Un mot qui est exactement une classe (ex. « IIB ») ne sélectionne que cette classe */
+    const ck=kids.filter(c=>toks.every(t=>classSet.has(t)?norm(c.className)===t:norm(`${c.firstName} ${c.lastName} ${c.className} ${c.level} ${c.teacher} ${c.lastName} ${c.firstName}`).includes(t))).sort(byName);
     const ps=db.people.filter(p=>match(norm(`${p.firstName} ${p.lastName} ${p.lastName} ${p.firstName} ${p.phone} ${telHref(p.phone)}`))).sort(byName);
     const t=todayStr();
     const ex=db.exceptions.filter(e=>e.date>=t&&match(norm(excName(e)+' '+(excPhone(e)||'')))).sort((a,b)=>a.date.localeCompare(b.date));
     if(ck.length)html+=`<h2 class="sec">Enfants<span class="cnt">${ck.length}</span></h2><div class="card list">${ck.map(childRow).join('')}</div>`;
-    if(ps.length)html+=`<h2 class="sec">Personnes<span class="cnt">${ps.length}</span></h2><div class="card list">${ps.map(p=>personRow(p)).join('')}</div>`;
+    if(ps.length)html+=`<h2 class="sec">Adultes<span class="cnt">${ps.length}</span></h2><div class="card list">${ps.map(p=>personRow(p)).join('')}</div>`;
     if(ex.length)html+=`<h2 class="sec warn">Autorisations exceptionnelles</h2><div class="card list">${ex.map(e=>exRow(e)).join('')}</div>`;
-    if(!ck.length&&!ps.length&&!ex.length)html=`<div class="empty"><div class="big">🔍</div>Aucun résultat pour « ${esc(query)} ».<br><br><b style="color:var(--no)">Si une personne n’est pas dans la liste, elle n’est pas autorisée.</b></div>`;
+    if(!ck.length&&!ps.length&&!ex.length)html=`<div class="empty"><div class="big">🔍</div>Aucun résultat pour « ${esc(query)} ».<br><br><b style="color:var(--no)">Si un adulte n’est pas dans la liste, il n’est pas autorisé.</b></div>`;
   }else{
-    const te=todayEx().filter(e=>{const c=getChild(e.childId);return c&&(classFilter===null||(c.className||'')===classFilter)});
+    const te=todayEx().filter(e=>{const c=getChild(e.childId);return c&&(filterVal===null||keyOf(c)===filterVal)});
     if(te.length)html+=`<h2 class="sec warn">${I.alert} Exceptionnel aujourd’hui</h2><div class="card list">${te.map(e=>exRow(e)).join('')}</div>`;
-    const groups={};kids.forEach(c=>(groups[c.className||'']??=[]).push(c));
-    Object.keys(groups).sort(classSort).forEach(k=>{html+=`<h2 class="sec">${esc(k||'Sans classe')}<span class="cnt">${groups[k].length}</span></h2><div class="card list">${groups[k].sort(byName).map(childRow).join('')}</div>`});
+    const groups={};kids.forEach(c=>(groups[keyOf(c)]??=[]).push(c));
+    Object.keys(groups).sort(groupBy==='level'?levelSort:classSort).forEach(k=>{
+      const g=groups[k];let extra='';
+      if(k&&groupBy==='class')extra=[uniq(g.map(c=>c.level)).sort(levelSort).join('/'),uniq(g.map(c=>c.teacher)).join(', ')].filter(Boolean).join(' · ');
+      html+=`<h2 class="sec">${esc(k||emptyLabel())}${extra?`<span class="gs">· ${esc(extra)}</span>`:''}<span class="cnt">${g.length}</span></h2><div class="card list">${g.sort(byName).map(childRow).join('')}</div>`});
   }
   el.innerHTML=html;
 }
@@ -349,34 +429,50 @@ function viewChild(id){
      ${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
      ${l.status==='no'?'':phoneBtns(l.p.phone)}<a class="icon-btn" style="background:none;color:var(--muted)" href="#/link/${l.id}" aria-label="Modifier l’autorisation">${I.edit}</a></div>`;
   layout({title:c.firstName,back:true,tab:'home',right:`<a class="hbtn" href="#/child/${id}/edit" aria-label="Modifier">${I.edit}</a>`,
-    body:`<div class="hero">${avatar(c)}<div><div class="n">${esc(fullName(c))}</div><div class="c">${esc(c.className||'Sans classe')}</div></div></div>
-    ${today.map(e=>`<div class="alert warn"><b>${I.alert.replace('class="i"','class="i" style="width:18px;height:18px;vertical-align:-3px"')} Aujourd’hui exceptionnellement :</b><br>
+    body:`<div class="hero">${avatar(c)}<div><div class="n">${esc(fullName(c))}</div><div class="c">${c.className?'Classe '+esc(c.className):'Classe non renseignée'}${c.level?' · '+esc(c.level):''}</div>
+      ${c.teacher?`<div class="c" style="font-weight:500">👩‍🏫 ${esc(c.teacher)}</div>`:''}</div></div>
+    ${today.map(e=>`<div class="alert warn"><b>${sm(I.alert)} Aujourd’hui exceptionnellement :</b><br>
       <span style="font-size:18px;font-weight:700">${esc(excName(e))}</span>${excPhone(e)?` · <a href="tel:${esc(telHref(excPhone(e)))}">${esc(excPhone(e))}</a>`:''}<br>
       <span class="small">Autorisé par ${esc(e.authorizedBy||'(non précisé)')}${e.comment?' — '+esc(e.comment):''}</span></div>`).join('')}
     ${c.notes?`<div class="alert info small" style="white-space:pre-wrap">📝 ${esc(c.notes)}</div>`:''}
     <h2 class="sec ok">${I.check} Peuvent le/la récupérer<span class="cnt">${ok.length}</span></h2>
-    ${ok.length?`<div class="card list">${ok.map(lrow).join('')}</div>`:'<div class="card"><div class="row muted">Personne n’est encore autorisé.</div></div>'}
+    ${ok.length?`<div class="card list">${ok.map(lrow).join('')}</div>`:'<div class="card"><div class="row muted small">Personne n’est encore autorisé. Ajoutez les parents, grands-parents, etc. avec le bouton ci-dessous.</div></div>'}
     ${no.length?`<h2 class="sec no">${I.ban} Ne doivent PAS le/la récupérer</h2><div class="card list" style="border-color:var(--no)">${no.map(lrow).join('')}</div>`:''}
-    <a class="btn ghost" href="#/link/new?child=${id}">${I.plus} Ajouter une personne</a>
+    <a class="btn ghost" href="#/link/new?child=${id}">${I.plus} Ajouter un adulte (autorisé ou interdit)</a>
     <h2 class="sec warn">${I.cal} Autorisations exceptionnelles</h2>
-    ${up.length||today.length?`<div class="card list">${[...today,...up].map(e=>exRow(e,false)).join('')}</div>`:'<div class="muted small" style="padding:0 4px">Aucune à venir.</div>'}
+    ${up.length||today.length?`<div class="card list">${[...today,...up].map(e=>exRow(e,false)).join('')}</div>`:'<div class="muted small" style="padding:0 4px">Aucune à venir. Une exception = une personne inhabituelle autorisée pour un jour précis.</div>'}
     <a class="btn ghost" href="#/exception/new?child=${id}">${I.plus} Autorisation exceptionnelle</a>
     ${past.length?`<details class="past"><summary>Passées (${past.length})</summary><div class="card list">${past.map(e=>exRow(e,false)).join('')}</div></details>`:''}`});
 }
+function selectOpts(list,sel,emptyText,extraList){
+  const all=[...list,...uniq([sel,...(extraList||[])]).filter(x=>!list.includes(x))];
+  return `<option value="">${esc(emptyText)}</option>`+all.map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(x)}${LEVEL_NAMES[x]?' — '+LEVEL_NAMES[x]:''}</option>`).join('');
+}
 function viewChildForm(id){
-  const c=id?getChild(id):{firstName:'',lastName:'',className:'',notes:''};if(!c)return notFound();
+  const c=id?getChild(id):{firstName:'',lastName:'',className:'',level:'',teacher:'',notes:''};if(!c)return notFound();
   layout({title:id?'Modifier l’enfant':'Nouvel enfant',back:true,tab:'home',
     body:`<form id="f" autocomplete="off">
       <div class="f"><label class="l">Prénom *</label><input class="in" name="firstName" required value="${esc(c.firstName)}" autocapitalize="words"></div>
       <div class="f"><label class="l">Nom *</label><input class="in" name="lastName" required value="${esc(c.lastName)}" autocapitalize="characters"></div>
-      <div class="f"><label class="l">Classe</label><input class="in" name="className" list="cls" value="${esc(c.className)}" placeholder="ex. PS, CE1, Mme Durand…" autocapitalize="characters">
-        <datalist id="cls">${[...new Set([...allClasses().filter(Boolean),...CLASS_ORDER.slice(0,9)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
-      <div class="f"><label class="l">Remarques</label><textarea class="in" name="notes" placeholder="Infos utiles (garde alternée, allergies, consignes…)">${esc(c.notes)}</textarea></div>
+      <div class="two">
+        <div class="f"><label class="l">Classe</label><select class="in" name="classe">${selectOpts(CLASSES,c.className||'','—',allClasses())}</select></div>
+        <div class="f"><label class="l">Niveau</label><select class="in" name="level">${selectOpts(LEVELS,c.level||'','—',allLevels())}</select></div>
+      </div>
+      <p class="hint" style="margin:-8px 2px 14px">La <b>classe</b> (IA, IIB, IIIC…) indique le groupe de l’enfant, le <b>niveau</b> (PS, CP, CE1…) son année scolaire.</p>
+      <div class="f"><label class="l">Maître / Maîtresse</label><input class="in" name="teacher" list="tch" value="${esc(c.teacher)}" placeholder="ex. Mme Durand" autocapitalize="words">
+        <datalist id="tch">${allTeachers().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+        <p class="hint" id="tchh">Se remplit tout seul si un autre enfant de la même classe a déjà un maître ou une maîtresse.</p></div>
+      <div class="f"><label class="l">Remarques</label><textarea class="in" name="notes" placeholder="Infos utiles (garde alternée, allergies, consignes…)">${esc(c.notes)}</textarea>
+        <p class="hint">Affiché en haut de la fiche de l’enfant.</p></div>
       <button class="btn primary">${I.check} Enregistrer</button>
       ${id?`<button type="button" class="btn danger" id="del">Supprimer cet enfant</button>`:''}
     </form>`});
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-    const v={firstName:d.firstName.trim(),lastName:d.lastName.trim(),className:d.className.trim(),notes:d.notes.trim()};
+  const f=document.getElementById('f');
+  f.classe.onchange=()=>{const cl=f.classe.value;if(!cl)return;const same=db.children.filter(x=>x.id!==id&&x.className===cl);
+    if(!f.teacher.value.trim()){const t=mostCommon(same.map(x=>x.teacher).filter(Boolean));if(t){f.teacher.value=t;toast('Maître(sse) de la classe '+cl+' : '+t)}}
+    if(!f.level.value){const lv=uniq(same.map(x=>x.level));if(lv.length===1)f.level.value=lv[0]}};
+  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+    const v={firstName:d.firstName.trim(),lastName:d.lastName.trim(),className:d.classe,level:d.level,teacher:d.teacher.trim(),notes:d.notes.trim()};
     if(id){Object.assign(c,v);save();finish('/child/'+id)}
     else{const dup=db.children.find(x=>norm(x.firstName)===norm(v.firstName)&&norm(x.lastName)===norm(v.lastName));
       if(dup&&!confirm(`${fullName(dup)} existe déjà. Créer quand même ?`))return;
@@ -387,7 +483,7 @@ function viewChildForm(id){
 }
 function cleanupPeople(){const used=new Set([...db.links.map(l=>l.personId),...db.exceptions.map(e=>e.personId).filter(Boolean)]);db.people=db.people.filter(p=>used.has(p.id))}
 
-/* ================= Fiche personne ================= */
+/* ================= Fiche adulte ================= */
 function viewPerson(id){
   const p=getPerson(id);if(!p)return notFound();
   const ls=linksOfPerson(id),t=todayStr();
@@ -401,7 +497,7 @@ function viewPerson(id){
     </div>
     <h2 class="sec">Enfants concernés<span class="cnt">${ls.length}</span></h2>
     ${ls.length?`<div class="card list">${ls.map(l=>`<div class="row">${avatar(l.c)}<a class="main" href="#/child/${l.c.id}"><div class="t">${esc(fullName(l.c))}</div>
-      <div class="s">${esc(l.c.className||'Sans classe')}${l.relation?' · '+esc(l.relation):''}</div>${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
+      <div class="s">${esc(childInfo(l.c)||'—')}${l.relation?' · '+esc(l.relation):''}</div>${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
       ${l.status==='no'?'<span class="badge no">⛔ INTERDIT</span>':'<span class="badge ok">✓ Autorisé</span>'}
       <a class="icon-btn" style="background:none;color:var(--muted)" href="#/link/${l.id}" aria-label="Modifier">${I.edit}</a></div>`).join('')}</div>`:'<div class="muted small">Aucun enfant.</div>'}
     <a class="btn ghost" href="#/link/new?person=${id}">${I.plus} Associer à un autre enfant</a>
@@ -409,24 +505,24 @@ function viewPerson(id){
 }
 function personFields(p,prefix=''){
   return `<div class="two"><div class="f"><label class="l">Prénom</label><input class="in" name="${prefix}firstName" value="${esc(p.firstName)}" autocapitalize="words"></div>
-    <div class="f"><label class="l">Nom *</label><input class="in" name="${prefix}lastName" value="${esc(p.lastName)}" autocapitalize="characters" data-req="1"></div></div>
+    <div class="f"><label class="l">Nom *</label><input class="in" name="${prefix}lastName" value="${esc(p.lastName)}" autocapitalize="characters"></div></div>
     <div class="f"><label class="l">Téléphone</label><input class="in" name="${prefix}phone" type="tel" inputmode="tel" value="${esc(p.phone)}" placeholder="06 12 34 56 78"></div>
     <div class="f"><label class="l">Email</label><input class="in" name="${prefix}email" type="email" inputmode="email" value="${esc(p.email)}" autocapitalize="off"></div>
-    <div class="f"><label class="l">Remarques sur la personne</label><textarea class="in" name="${prefix}comment" placeholder="ex. présenter une pièce d’identité, voiture rouge…">${esc(p.comment)}</textarea></div>`;
+    <div class="f"><label class="l">Remarques sur l’adulte</label><textarea class="in" name="${prefix}comment" placeholder="ex. présenter une pièce d’identité, voiture rouge…">${esc(p.comment)}</textarea></div>`;
 }
 const readPerson=(d,prefix='')=>({firstName:(d[prefix+'firstName']||'').trim(),lastName:(d[prefix+'lastName']||'').trim(),phone:(d[prefix+'phone']||'').trim(),email:(d[prefix+'email']||'').trim(),comment:(d[prefix+'comment']||'').trim()});
 function viewPersonForm(id){
   const p=getPerson(id);if(!p)return notFound();
-  layout({title:'Modifier la personne',back:true,tab:'home',body:`<form id="f" autocomplete="off">${personFields(p)}
-    <p class="hint">Ces informations sont partagées par tous les enfants associés à cette personne.</p>
-    <button class="btn primary">${I.check} Enregistrer</button><button type="button" class="btn danger" id="del">Supprimer cette personne</button></form>`});
+  layout({title:'Modifier l’adulte',back:true,tab:'home',body:`<form id="f" autocomplete="off">${personFields(p)}
+    <p class="hint">Ces informations sont communes à tous les enfants associés à cet adulte (frères et sœurs, etc.).</p>
+    <button class="btn primary">${I.check} Enregistrer</button><button type="button" class="btn danger" id="del">Supprimer cet adulte</button></form>`});
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=readPerson(Object.fromEntries(new FormData(e.target)));if(!v.lastName&&!v.firstName)return alert('Indiquez au moins un nom.');Object.assign(p,v);save();finish('/person/'+id)};
   document.getElementById('del').onclick=()=>{if(!confirm(`Supprimer ${fullName(p)} ? Ses autorisations pour tous les enfants seront retirées.`))return;
-    db.links=db.links.filter(l=>l.personId!==id);db.exceptions.forEach(e=>{if(e.personId===id){e.name=fullName(p);e.phone=p.phone;e.personId=null}});db.people=db.people.filter(x=>x.id!==id);save();toast('Personne supprimée');finish2('/')};
+    db.links=db.links.filter(l=>l.personId!==id);db.exceptions.forEach(e=>{if(e.personId===id){e.name=fullName(p);e.phone=p.phone;e.personId=null}});db.people=db.people.filter(x=>x.id!==id);save();toast('Adulte supprimé');finish2('/')};
 }
 
-/* ================= Autorisation (lien enfant ↔ personne) ================= */
-function childOptions(sel,exclude=[]){return db.children.filter(c=>!exclude.includes(c.id)).sort(byName).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(fullName(c))} — ${esc(c.className||'sans classe')}</option>`).join('')}
+/* ================= Autorisation (lien enfant ↔ adulte) ================= */
+function childOptions(sel,exclude=[]){return db.children.filter(c=>!exclude.includes(c.id)).sort(byName).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(fullName(c))} — ${esc(childInfo(c)||'?')}</option>`).join('')}
 function viewLinkForm(id,q){
   const l=id?db.links.find(x=>x.id===id):null;if(id&&!l)return notFound();
   const childId=l?l.childId:q.get('child'),presetPerson=l?l.personId:q.get('person');
@@ -436,29 +532,30 @@ function viewLinkForm(id,q){
   const siblings=c?db.children.filter(x=>x.id!==c.id&&norm(x.lastName)===norm(c.lastName)):[];
   const others=db.people.filter(x=>!already.has(x.id)).sort(byName);
   const st=l?l.status:'ok';
-  layout({title:l?'Modifier l’autorisation':'Ajouter une personne',back:true,tab:'home',body:`<form id="f" autocomplete="off">
-    ${c?`<div class="alert info small">Pour <b>${esc(fullName(c))}</b> (${esc(c.className||'sans classe')})</div>`:
+  layout({title:l?'Modifier l’autorisation':'Ajouter un adulte',back:true,tab:'home',right:helpBtn('status'),body:`<form id="f" autocomplete="off">
+    ${c?`<div class="alert info small">Pour <b>${esc(fullName(c))}</b> (${esc(childInfo(c)||'classe non renseignée')})</div>`:
       `<div class="f"><label class="l">Enfant *</label><select class="in" name="childId" required><option value="">— Choisir —</option>${childOptions(null,p?db.links.filter(x=>x.personId===p.id).map(x=>x.childId):[])}</select></div>`}
-    ${!l&&!p&&others.length?`<div class="f"><label class="l">Personne déjà enregistrée ?</label><select class="in" name="existing" id="ex"><option value="">— Non, nouvelle personne —</option>
+    ${!l&&!p&&others.length?`<div class="f"><label class="l">Adulte déjà enregistré ?</label><select class="in" name="existing" id="ex"><option value="">— Non, c’est un nouvel adulte —</option>
        ${others.map(x=>`<option value="${x.id}">${esc(fullName(x))}${x.phone?' · '+esc(x.phone):''}</option>`).join('')}</select>
-       <p class="hint">Utile pour les frères et sœurs ou une mamie qui récupère plusieurs enfants.</p></div>`:''}
-    <fieldset id="pf" class="panel"><h3>${l||p?'Personne':'Nouvelle personne'}</h3>${personFields(p||(l?getPerson(l.personId):{}),'p_')}</fieldset>
+       <p class="hint">Si cet adulte est déjà dans l’application (ex. une mamie qui récupère aussi un autre enfant), choisissez-le ici : pas besoin de retaper ses coordonnées.</p></div>`:''}
+    <fieldset id="pf" class="panel"><h3>${l||p?'Adulte':'Nouvel adulte'}</h3><div style="height:8px"></div>${personFields(p||(l?getPerson(l.personId):{}),'p_')}</fieldset>
     <div class="panel"><h3>Autorisation</h3>
-      <div class="f"><div class="seg"><label class="ok"><input type="radio" name="status" value="ok" ${st!=='no'?'checked':''}>✓ Autorisé(e)</label><label class="no"><input type="radio" name="status" value="no" ${st==='no'?'checked':''}>⛔ Interdit(e)</label></div></div>
+      <div class="f"><div class="seg"><label class="ok"><input type="radio" name="status" value="ok" ${st!=='no'?'checked':''}>✓ Autorisé(e)</label><label class="no"><input type="radio" name="status" value="no" ${st==='no'?'checked':''}>⛔ Interdit(e)</label></div>
+        <p class="hint"><b>Autorisé</b> : peut repartir avec l’enfant tous les jours.<br><b>Interdit</b> : ne doit en aucun cas repartir avec l’enfant (ex. décision de justice). Il apparaîtra en rouge partout.</p></div>
       <div class="f"><label class="l">Lien avec l’enfant</label><input class="in" name="relation" list="rel" value="${esc(l?l.relation:'')}" placeholder="Mère, Grand-père, Voisine…">
         <datalist id="rel">${RELATIONS.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
       <div class="f"><label class="l">Remarque pour cet enfant</label><input class="in" name="comment" value="${esc(l?l.comment:'')}" placeholder="ex. seulement le mercredi"></div>
     </div>
-    ${!l&&siblings.length?`<div class="panel"><h3>Valable aussi pour</h3><div class="checks card list" style="margin-bottom:12px">${siblings.map(s=>`<label><input type="checkbox" name="sib" value="${s.id}" checked> ${esc(fullName(s))} <span class="muted small">(${esc(s.className||'—')})</span></label>`).join('')}</div></div>`:''}
+    ${!l&&siblings.length?`<div class="panel"><h3>Valable aussi pour</h3><p class="hint">Enfants portant le même nom (frères et sœurs ?). Décochez si ce n’est pas le cas.</p><div class="checks card list" style="margin-bottom:12px">${siblings.map(s=>`<label><input type="checkbox" name="sib" value="${s.id}" checked> ${esc(fullName(s))} <span class="muted small">(${esc(childInfo(s)||'—')})</span></label>`).join('')}</div></div>`:''}
     <button class="btn primary">${I.check} Enregistrer</button>
-    ${l?`<button type="button" class="btn danger" id="del">Retirer cette personne de la fiche</button>`:''}
+    ${l?`<button type="button" class="btn danger" id="del">Retirer cet adulte de la fiche</button>`:''}
   </form>`});
   const exSel=document.getElementById('ex'),pf=document.getElementById('pf');
   if(exSel)exSel.onchange=()=>{pf.style.display=exSel.value?'none':''};
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const d=Object.fromEntries(fd);
     const cid=c?c.id:d.childId;if(!cid)return alert('Choisissez un enfant.');
     let pid=l?l.personId:(p?p.id:d.existing);
-    if(!(exSel&&exSel.value)){const v=readPerson(d,'p_');if(!v.lastName&&!v.firstName)return alert('Indiquez le nom de la personne.');
+    if(!(exSel&&exSel.value)){const v=readPerson(d,'p_');if(!v.lastName&&!v.firstName)return alert('Indiquez le nom de l’adulte.');
       if(pid)Object.assign(getPerson(pid),v);
       else{const dup=db.people.find(x=>norm(x.firstName)===norm(v.firstName)&&norm(x.lastName)===norm(v.lastName));
         if(dup&&confirm(`${fullName(dup)} existe déjà${dup.phone?' ('+dup.phone+')':''}. Utiliser cette fiche existante ?`))pid=dup.id;
@@ -467,7 +564,7 @@ function viewLinkForm(id,q){
     if(l)Object.assign(l,lv);
     else{[cid,...fd.getAll('sib')].forEach(k=>{const ex=db.links.find(x=>x.childId===k&&x.personId===pid);if(ex)Object.assign(ex,lv);else db.links.push({id:uid(),childId:k,personId:pid,...lv})})}
     save();toast('Enregistré');finish('/child/'+cid)};
-  if(l)document.getElementById('del').onclick=()=>{if(!confirm('Retirer cette personne de la fiche de cet enfant ?'))return;db.links=db.links.filter(x=>x.id!==l.id);cleanupPeople();save();finish('/child/'+l.childId)};
+  if(l)document.getElementById('del').onclick=()=>{if(!confirm('Retirer cet adulte de la fiche de cet enfant ?'))return;db.links=db.links.filter(x=>x.id!==l.id);cleanupPeople();save();finish('/child/'+l.childId)};
 }
 
 /* ================= Autorisations exceptionnelles ================= */
@@ -475,8 +572,9 @@ function viewExceptions(){
   const t=todayStr(),all=[...db.exceptions].sort((a,b)=>a.date.localeCompare(b.date));
   const today=all.filter(e=>e.date===t),up=all.filter(e=>e.date>t),past=all.filter(e=>e.date<t).reverse();
   const group=list=>{const g={};list.forEach(e=>(g[e.date]??=[]).push(e));return Object.keys(g).map(d=>`<h2 class="sec">${esc(cap(relDay(d)))}</h2><div class="card list">${g[d].map(e=>exRow(e)).join('')}</div>`).join('')};
-  layout({title:'Exceptions',tab:'exc',fab:db.children.length?`<a class="fab" href="#/exception/new" aria-label="Nouvelle exception">${I.plus}</a>`:'',
-    body:`<h2 class="sec warn">${I.alert} Aujourd’hui · ${esc(fmtDate(t,{weekday:'long',day:'numeric',month:'long'}))}</h2>
+  layout({title:'Exceptions',tab:'exc',right:helpBtn('exc'),fab:db.children.length?`<a class="fab" href="#/exception/new" aria-label="Nouvelle exception">${I.plus}</a>`:'',
+    body:`<div class="alert info small">Une <b>autorisation exceptionnelle</b> permet à un adulte qui ne vient pas d’habitude de récupérer un enfant <b>un jour précis</b>, avec l’accord des parents. Elle s’affiche en jaune sur la fiche de l’enfant ce jour-là.</div>
+    <h2 class="sec warn">${I.alert} Aujourd’hui · ${esc(fmtDate(t,{weekday:'long',day:'numeric',month:'long'}))}</h2>
     ${today.length?`<div class="card list">${today.map(e=>exRow(e)).join('')}</div>`:'<div class="muted small" style="padding:0 4px">Aucune autorisation exceptionnelle aujourd’hui.</div>'}
     ${up.length?group(up):''}
     ${!db.children.length?'<div class="empty">Ajoutez d’abord des enfants.</div>':`<a class="btn primary" href="#/exception/new" style="margin-top:20px">${I.plus} Nouvelle autorisation exceptionnelle</a>`}
@@ -489,18 +587,17 @@ function viewExForm(id,q){
   const e=id?db.exceptions.find(x=>x.id===id):null;if(id&&!e)return notFound();
   const v=e||{childId:q.get('child')||'',date:todayStr(),personId:q.get('person')||'',name:'',phone:'',authorizedBy:'',comment:''};
   if(!db.children.length)return replaceTo('/');
-  const kids=v.childId?linksOfChild(v.childId).map(l=>l.p):[];
   layout({title:e?'Modifier l’exception':'Autorisation exceptionnelle',back:true,tab:'exc',body:`<form id="f" autocomplete="off">
     <div class="f"><label class="l">Enfant *</label><select class="in" name="childId" required><option value="">— Choisir —</option>${childOptions(v.childId)}</select></div>
     <div class="f"><label class="l">Date *</label><input class="in" type="date" name="date" required value="${esc(v.date)}">
       <div class="chips" id="qd"><button type="button" class="chip" data-o="0">Aujourd’hui</button><button type="button" class="chip" data-o="1">Demain</button><button type="button" class="chip" data-o="2">Après-demain</button></div></div>
-    <div class="panel"><h3>Qui récupère l’enfant ?</h3>
-      <div class="f"><label class="l">Personne déjà enregistrée</label><select class="in" name="personId" id="ps"><option value="">— Autre personne (saisir ci-dessous) —</option>
+    <div class="panel"><h3>Qui récupère l’enfant ?</h3><p class="hint">Choisissez un adulte déjà enregistré, ou tapez simplement son nom.</p>
+      <div class="f"><label class="l">Adulte déjà enregistré</label><select class="in" name="personId" id="ps"><option value="">— Autre adulte (saisir ci-dessous) —</option>
         ${db.people.slice().sort(byName).map(p=>`<option value="${p.id}" ${p.id===v.personId?'selected':''}>${esc(fullName(p))}</option>`).join('')}</select></div>
       <div id="free"><div class="f"><label class="l">Nom et prénom *</label><input class="in" name="name" value="${esc(v.name)}" autocapitalize="words" placeholder="ex. Julie MARTIN (maman de Léo)"></div>
       <div class="f"><label class="l">Téléphone</label><input class="in" name="phone" type="tel" inputmode="tel" value="${esc(v.phone)}"></div></div>
     </div>
-    <div class="f"><label class="l">Autorisé par</label><input class="in" name="authorizedBy" value="${esc(v.authorizedBy)}" placeholder="ex. la maman, par SMS"></div>
+    <div class="f"><label class="l">Autorisé par</label><input class="in" name="authorizedBy" value="${esc(v.authorizedBy)}" placeholder="ex. la maman, par SMS"><p class="hint">Qui a donné l’accord, et comment (mot écrit, SMS, appel…).</p></div>
     <div class="f"><label class="l">Commentaire</label><textarea class="in" name="comment" placeholder="ex. vérifier la carte d’identité">${esc(v.comment)}</textarea></div>
     <button class="btn primary">${I.check} Enregistrer</button>
     ${e?`<button type="button" class="btn danger" id="del">Supprimer</button>`:''}
@@ -512,130 +609,402 @@ function viewExForm(id,q){
     if(!d.personId&&!d.name.trim())return alert('Indiquez qui récupère l’enfant.');
     const nv={childId:d.childId,date:d.date,personId:d.personId||null,name:d.personId?'':d.name.trim(),phone:d.personId?'':d.phone.trim(),authorizedBy:d.authorizedBy.trim(),comment:d.comment.trim()};
     const no=d.personId&&db.links.find(l=>l.childId===d.childId&&l.personId===d.personId&&l.status==='no');
-    if(no&&!confirm('⚠️ Cette personne est marquée INTERDITE pour cet enfant. Enregistrer quand même ?'))return;
+    if(no&&!confirm('⚠️ Cet adulte est marqué INTERDIT pour cet enfant. Enregistrer quand même ?'))return;
     if(e)Object.assign(e,nv);else db.exceptions.push({id:uid(),...nv});save();toast('Enregistré');finish('/exceptions')};
   if(e)document.getElementById('del').onclick=()=>{if(!confirm('Supprimer cette autorisation exceptionnelle ?'))return;db.exceptions=db.exceptions.filter(x=>x.id!==e.id);save();finish('/exceptions')};
 }
 
-/* ================= Sauvegarde ================= */
+/* ================= Fichiers : enregistrer / partager ================= */
+function download(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function tryShare(file){
+  if(!(navigator.canShare&&navigator.canShare({files:[file]})))return'unsupported';
+  try{await navigator.share({files:[file]});return'shared'}catch(e){return e.name==='AbortError'?'aborted':'error'}
+}
+function whereSheet(name,how){
+  const where=isIOS
+    ?`<p>Le fichier est dans l’app <b>Fichiers</b> 📁 (icône bleue), à l’endroit choisi — par défaut <b>iCloud Drive › Téléchargements</b> ou <b>Sur mon iPhone › Téléchargements</b>.</p>`
+    :isAndroid
+    ?`<p>Le fichier est dans le dossier <b>Téléchargements</b> (Download) du téléphone. Pour le voir : ouvrez l’app <b>Fichiers</b> ou <b>Mes fichiers</b> (Samsung) › <b>Téléchargements</b>.</p>`
+    :`<p>Le fichier est dans le dossier <b>Téléchargements</b> de cet appareil.</p>`;
+  sheet(`<h2>✅ Fichier enregistré</h2><p class="muted small">${esc(name)}</p>${how==='download'?where:'<p>Le fichier a été envoyé à l’endroit que vous avez choisi.</p>'}
+    <p class="small muted">Conseil : gardez aussi une copie hors du téléphone (ordinateur, clé USB, Google Drive / iCloud, email à vous-même) pour ne rien perdre si le téléphone est perdu.</p>`);
+}
+/* Enregistre un fichier : sur iPhone via la fenêtre de partage (« Enregistrer dans Fichiers »), ailleurs par téléchargement */
+async function saveFile(file,{share=false}={}){
+  if(isIOS||share){
+    let f=file;
+    /* Android n’accepte pas le partage de fichiers .json : on l’envoie en .txt (le contenu est identique) */
+    if(!isIOS&&/\.json$/.test(file.name))f=new File([file],file.name.replace(/\.json$/,'.txt'),{type:'text/plain'});
+    const r=await tryShare(f);
+    if(r==='shared'){whereSheet(f.name,'share');return true}
+    if(r==='aborted')return false;
+    if(share&&!isIOS){download(file);toast('Partage impossible ici : fichier téléchargé à la place');setTimeout(()=>whereSheet(file.name,'download'),400);return true}
+  }
+  download(file);setTimeout(()=>whereSheet(file.name,'download'),400);return true;
+}
 function backupFile(data,label){
   const name=`assistant-garderie_${(label||data.schoolYear||'').replace(/[^\w-]+/g,'-')}_${todayStr()}.json`;
   return new File([JSON.stringify(data,null,1)],name,{type:'application/json'});
 }
-function download(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-async function exportNow(share){
-  const f=backupFile(db);
-  if(share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name})}catch(e){if(e.name==='AbortError')return}}
-  else download(f);
-  db.lastBackup=Date.now();save();toast('Sauvegarde créée');if(location.hash.startsWith('#/settings'))render();
+async function doBackup(share){
+  const ok=await saveFile(backupFile(db),{share});
+  if(ok){db.lastBackup=Date.now();save();if(location.hash.startsWith('#/settings'))render()}
 }
-function pickFile(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>res(i.files[0]);i.click()})}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';if(accept)i.accept=accept;i.onchange=()=>res(i.files[0]);i.click()})}
 async function importBackup(){
   const f=await pickFile();if(!f)return;
-  let d;try{d=JSON.parse(await f.text())}catch(e){return alert('Ce fichier n’est pas une sauvegarde valide.')}
+  let d;try{d=JSON.parse(await f.text())}catch(e){return alert('Ce fichier n’est pas une sauvegarde valide.\n\nChoisissez un fichier nommé « assistant-garderie_… .json » (ou .txt).')}
   if(!validDb(d))return alert('Ce fichier n’est pas une sauvegarde de Ton Assistant Garderie.');
-  if(!confirm(`Restaurer « ${f.name} » ?\n\nAnnée : ${d.schoolYear}\n${d.children.length} enfants, ${d.people.length} personnes.\n\nLes données actuelles seront remplacées (une copie sera gardée dans les archives du téléphone).`))return;
+  if(!confirm(`Restaurer « ${f.name} » ?\n\nAnnée : ${d.schoolYear}\n${d.children.length} enfants, ${d.people.length} adultes.\n\nLes données actuelles seront remplacées (une copie sera gardée dans les archives du téléphone).`))return;
   archiveCurrent('Avant restauration du '+new Date().toLocaleDateString('fr-FR'));
-  db=Object.assign(emptyDb(),d);db.lastBackup=Date.now();save();toast('Sauvegarde restaurée');replaceTo('/');
+  db=migrate(Object.assign(emptyDb(),d));db.lastBackup=Date.now();save();toast('Sauvegarde restaurée');replaceTo('/');
+}
+
+/* ================= Excel : lecture (.xlsx / .csv) et écriture (.xlsx) ================= */
+const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+async function unzip(buf){
+  const dv=new DataView(buf);let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('Fichier Excel illisible');
+  const n=dv.getUint16(e+10,true);let off=dv.getUint32(e+16,true);const files={};
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true),lo=dv.getUint32(off+42,true);
+    files[new TextDecoder().decode(new Uint8Array(buf,off+46,nl))]={method,csize,lo};off+=46+nl+el+cl;
+  }
+  return{files,async text(name){const f=files[name];if(!f)return null;
+    const start=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true);const data=new Uint8Array(buf,start,f.csize);
+    if(f.method===0)return new TextDecoder().decode(data);
+    if(typeof DecompressionStream==='undefined')throw new Error('Ce navigateur est trop ancien pour lire les fichiers Excel. Enregistrez le fichier au format CSV.');
+    const out=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    return new TextDecoder().decode(out)}};
+}
+async function readXlsx(buf){
+  const z=await unzip(buf),P=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=[];const sst=await z.text('xl/sharedStrings.xml');
+  if(sst)for(const si of P(sst).getElementsByTagName('si'))ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+  let path=null;
+  try{const wb=P(await z.text('xl/workbook.xml')),rels=P(await z.text('xl/_rels/workbook.xml.rels'));
+    const rid=wb.getElementsByTagName('sheet')[0].getAttribute('r:id');
+    const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+    const t=rel.getAttribute('Target');path=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');}catch(e){}
+  if(!path||!z.files[path])path=Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  if(!path)throw new Error('Aucune feuille trouvée dans le fichier');
+  const sh=P(await z.text(path)),rows=[];
+  for(const r of sh.getElementsByTagName('row')){
+    const row=[];
+    for(const c of r.getElementsByTagName('c')){
+      const ref=c.getAttribute('r')||'';let col=0;for(const ch of ref.replace(/\d+/g,''))col=col*26+ch.charCodeAt(0)-64;col=col?col-1:row.length;
+      const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+      if(t==='s')val=ss[+(v&&v.textContent)]??'';
+      else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+      else val=v?v.textContent:'';
+      row[col]=val;
+    }
+    rows.push([...row].map(x=>x??''));
+  }
+  return rows;
+}
+function parseDelimited(text){
+  text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n/)[0]||'';
+  const d=first.includes('\t')?'\t':(first.split(';').length>=first.split(',').length?';':',');
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"'&&f==='')q=true;
+    else if(ch===d){row.push(f);f=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=ch}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function decodeText(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}}
+/* Transforme un tableau de lignes en enfants : colonnes Nom | Prénom | Classe | Niveau | Maître (entête facultative, dans n’importe quel ordre) */
+function rowsToChildren(rows){
+  rows=rows.map(r=>r.map(x=>String(x??'').trim())).filter(r=>r.some(Boolean));
+  if(!rows.length)return[];
+  const hk=h=>{h=norm(h);if(h.includes('pren'))return'firstName';if(h.includes('nom'))return'lastName';if(h.includes('classe'))return'className';if(h.includes('niv'))return'level';if(/mait|enseign|instit|prof/.test(h))return'teacher';return null};
+  let cols=['lastName','firstName','className','level','teacher'];
+  const hdr=rows[0].map(hk);
+  if(hdr.filter(Boolean).length>=2){cols=hdr;rows=rows.slice(1)}
+  return rows.map(r=>{const o={lastName:'',firstName:'',className:'',level:'',teacher:''};
+    cols.forEach((k,i)=>{if(k&&r[i])o[k]=r[i]});
+    /* Classe et niveau inversés ? */
+    if(LEVELS.includes(normLevel(o.className))&&(!o.level||isRomanClass(o.level))){const t=o.className;o.className=o.level;o.level=t}
+    o.className=normClass(o.className);
+    const lv=normLevel(o.level);if(LEVELS.includes(lv))o.level=lv;
+    return o}).filter(o=>o.lastName||o.firstName);
+}
+async function fileToChildren(file){
+  const buf=await file.arrayBuffer(),u=new Uint8Array(buf.slice(0,4));
+  if(u[0]===0x50&&u[1]===0x4b)return rowsToChildren(await readXlsx(buf));
+  if(u[0]===0xd0&&u[1]===0xcf)throw new Error('Ancien format Excel (.xls) non pris en charge.\n\nDans Excel : Fichier › Enregistrer sous › choisissez « Classeur Excel (.xlsx) » ou « CSV ».');
+  return rowsToChildren(parseDelimited(decodeText(buf)));
+}
+function crc32(u8){let crc=-1;for(let i=0;i<u8.length;i++){let c=(crc^u8[i])&255;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;crc=(crc>>>8)^c}return(crc^-1)>>>0}
+function zipStore(files,type){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  const now=new Date(),dosT=(now.getHours()<<11)|(now.getMinutes()<<5),dosD=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  for(const f of files){const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(10,dosT,true);h.setUint16(12,dosD,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(h.buffer),name,data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(12,dosT,true);c.setUint16(14,dosD,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length}
+  const cs=central.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type});
+}
+function makeXlsx(rows,sheetName){
+  const x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col=i=>String.fromCharCode(65+i);
+  const data=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>`<c r="${col(ci)}${ri+1}" t="inlineStr"${ri===0?' s="1"':''}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join('')}</row>`).join('');
+  const NS='http://schemas.openxmlformats.org';
+  return zipStore([
+    {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`},
+    {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets><sheet name="${x(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    {name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="22" customWidth="1"/><col min="3" max="4" width="12" customWidth="1"/><col min="5" max="5" width="24" customWidth="1"/></cols><sheetData>${data}</sheetData></worksheet>`},
+  ],XLSX_MIME);
+}
+const XL_HEAD=['Nom','Prénom','Classe','Niveau','Maître / Maîtresse'];
+function templateFile(){return new File([makeXlsx([XL_HEAD],'Enfants')],'modele-liste-enfants.xlsx',{type:XLSX_MIME})}
+function childrenListFile(){
+  const rows=[XL_HEAD,...db.children.slice().sort((a,b)=>classSort(a.className||'',b.className||'')||byName(a,b)).map(c=>[c.lastName,c.firstName,c.className,c.level,c.teacher])];
+  return new File([makeXlsx(rows,'Enfants')],`liste-enfants_${db.schoolYear}_${todayStr()}.xlsx`,{type:XLSX_MIME});
 }
 
 /* ================= Réglages ================= */
 function viewSettings(){
   const bk=daysSince(db.lastBackup),arch=getArchives(),pin=!!localStorage.getItem(PINK);
-  const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.json',{type:'application/json'})]}));
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.txt',{type:'text/plain'})]}));
   let size=0;try{size=(localStorage.getItem(KEY)||'').length+(localStorage.getItem(ARCH)||'').length}catch(e){}
-  layout({title:'Réglages',tab:'set',body:`
+  const whereTxt=isIOS?'Une fenêtre s’ouvre : choisissez <b>« Enregistrer dans Fichiers »</b>, puis un dossier (par ex. <b>Sur mon iPhone</b> ou <b>iCloud Drive</b>). Vous retrouverez le fichier dans l’app <b>Fichiers</b>.'
+    :isAndroid?'Le fichier va dans le dossier <b>Téléchargements</b> du téléphone (app <b>Fichiers</b> ou <b>Mes fichiers</b>).'+(canShare?' « Envoyer » permet de l’envoyer directement vers Google Drive, un email, WhatsApp…':'')
+    :'Le fichier va dans le dossier <b>Téléchargements</b>.';
+  layout({title:'Réglages',tab:'set',right:helpBtn(),body:`
+    ${!isStandalone()?`<button class="btn primary" id="inst" style="margin-top:4px">📲 Installer l’application sur ce téléphone</button>`:''}
     <h2 class="sec">Année scolaire</h2>
     <div class="card kv"><div><span class="k">Année</span><span class="v"><b>${esc(db.schoolYear)}</b></span><button class="icon-btn" id="yr" aria-label="Renommer">${I.edit}</button></div>
-      <div><span class="k">Contenu</span><span class="v">${db.children.length} enfants · ${db.people.length} personnes · ${db.exceptions.length} exceptions</span></div></div>
+      <div><span class="k">Contenu</span><span class="v">${db.children.length} enfants · ${db.people.length} adultes · ${db.exceptions.length} exceptions</span></div></div>
     <a class="btn" href="#/newyear">🎒 Passer à une nouvelle année scolaire…</a>
 
     <h2 class="sec">Sauvegarde</h2>
     <div class="alert ${bk===null||bk>30?'warn':'info'} small">Dernière sauvegarde : <b>${bk===null?'jamais':bk===0?'aujourd’hui':`il y a ${bk} jour${bk>1?'s':''}`}</b>.<br>
-      Les données ne sont <b>que sur ce téléphone</b>. Si le navigateur est réinitialisé ou le téléphone perdu, elles disparaissent : faites une sauvegarde régulièrement.</div>
-    <button class="btn primary" id="exp">⬇️ Télécharger une sauvegarde</button>
-    ${canShare?`<button class="btn" id="shr">📤 Envoyer la sauvegarde… (Fichiers, clé, email)</button>`:''}
+      Les données ne sont <b>que dans ce téléphone</b>. S’il est perdu ou réinitialisé, elles disparaissent : faites une sauvegarde au moins une fois par mois.</div>
+    <button class="btn primary" id="exp">💾 ${isIOS?'Enregistrer une sauvegarde':'Télécharger une sauvegarde'}</button>
+    ${canShare&&!isIOS?`<button class="btn" id="shr">📤 Envoyer la sauvegarde (Drive, email…)</button>`:''}
+    <p class="hint">${whereTxt}</p>
     <button class="btn" id="imp">♻️ Restaurer une sauvegarde…</button>
+    <p class="hint">Remplace les données par celles d’un fichier de sauvegarde. Sert aussi à <b>changer de téléphone</b> ou à <b>copier les données sur le téléphone d’un collègue</b>.</p>
 
-    <h2 class="sec">Archives sur le téléphone<span class="cnt">${arch.length}</span></h2>
+    <h2 class="sec">Liste des enfants</h2>
+    <a class="btn" href="#/import-list">📊 Importer une liste (Excel / CSV)</a>
+    <button class="btn" id="xls" ${db.children.length?'':'disabled'}>📄 Exporter la liste en Excel</button>
+    <p class="hint">L’export donne un tableau Nom | Prénom | Classe | Niveau | Maître, que vous pouvez corriger dans Excel puis réimporter.</p>
+
+    <h2 class="sec">Archives dans le téléphone<span class="cnt">${arch.length}</span></h2>
+    <p class="hint" style="margin:0 4px 8px">Copies automatiques des années passées (et de l’état avant chaque restauration). ⬇️ télécharger · ♻️ remettre en service · ✕ supprimer.</p>
     ${arch.length?`<div class="card list">${arch.map(a=>`<div class="row"><div class="main"><div class="t">${esc(a.year)}</div><div class="s">${esc(a.label)} · ${new Date(a.date).toLocaleDateString('fr-FR')} · ${a.data.children.length} enfants</div></div>
       <button class="icon-btn" data-dl="${a.id}" aria-label="Télécharger">⬇️</button><button class="icon-btn" data-rs="${a.id}" aria-label="Restaurer">♻️</button><button class="icon-btn" style="background:var(--no-bg);color:var(--no)" data-rm="${a.id}" aria-label="Supprimer">✕</button></div>`).join('')}</div>`
-      :'<div class="muted small" style="padding:0 4px">Aucune archive. Une archive est créée automatiquement lors du passage à une nouvelle année.</div>'}
+      :'<div class="muted small" style="padding:0 4px">Aucune archive pour l’instant.</div>'}
 
-    <h2 class="sec">Outils</h2>
-    <a class="btn" href="#/import-list">📋 Importer une liste d’enfants</a>
+    <h2 class="sec">Sécurité</h2>
     <button class="btn" id="pin">${I.lock} ${pin?'Modifier / retirer le code PIN':'Protéger l’app par un code PIN'}</button>
+    <p class="hint">Le code (4 à 8 chiffres) est demandé à chaque ouverture et après 1 minute sans utilisation. Il protège des regards indiscrets.</p>
+
+    <h2 class="sec">Aide</h2>
+    <a class="btn" href="#/help">❓ Aide et explications</a>
 
     <h2 class="sec">Confidentialité</h2>
-    <div class="card note small muted">Aucune donnée n’est envoyée sur Internet : tout est enregistré dans la mémoire de ce navigateur, sur ce téléphone uniquement (${(size/1024).toFixed(0)} Ko utilisés).
-Le code PIN empêche un regard indiscret mais ne chiffre pas les données : gardez aussi le téléphone verrouillé.
-Pensez à supprimer les données des années passées qui ne sont plus utiles (RGPD).</div>
-    <button class="btn danger" id="wipe">Tout effacer sur ce téléphone</button>
-    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v1</p>`});
-  document.getElementById('yr').onclick=()=>{const y=prompt('Nom de l’année scolaire :',db.schoolYear);if(y&&y.trim()){db.schoolYear=y.trim();save();render()}};
-  document.getElementById('exp').onclick=()=>exportNow(false);
-  document.getElementById('shr')?.addEventListener('click',()=>exportNow(true));
+    <div class="card note small muted">Aucune donnée n’est envoyée sur Internet : tout est enregistré dans la mémoire de ce téléphone (${(size/1024).toFixed(0)} Ko utilisés).
+Le code PIN cache l’app mais ne chiffre pas les données : gardez aussi le téléphone verrouillé.
+Pensez à supprimer les archives des années qui ne sont plus utiles (RGPD).</div>
+    <button class="btn danger" id="wipe">🗑️ Tout effacer sur ce téléphone</button>
+    <p class="hint">Efface enfants, adultes, exceptions, archives et code PIN. Une sauvegarde vous est d’abord proposée, puis deux confirmations sont demandées (dont taper le mot EFFACER).</p>
+    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v2</p>`});
+  document.getElementById('inst')?.addEventListener('click',showInstallSheet);
+  document.getElementById('yr').onclick=()=>{const y=prompt('Nom de l’année scolaire (ex. 2026-2027) :',db.schoolYear);if(y&&y.trim()){db.schoolYear=y.trim();save();render()}};
+  document.getElementById('exp').onclick=()=>doBackup(false);
+  document.getElementById('shr')?.addEventListener('click',()=>doBackup(true));
   document.getElementById('imp').onclick=importBackup;
+  document.getElementById('xls').onclick=()=>saveFile(childrenListFile());
   document.getElementById('pin').onclick=setupPin;
-  document.getElementById('wipe').onclick=()=>{if(!confirm('Effacer TOUTES les données (année en cours, archives, code PIN) de ce téléphone ?'))return;if(prompt('Tapez EFFACER pour confirmer')!=='EFFACER')return;
+  document.getElementById('wipe').onclick=async()=>{
+    if(db.children.length&&confirm('Avant de tout effacer, voulez-vous enregistrer une sauvegarde ?\n\nOK = faire une sauvegarde d’abord\nAnnuler = continuer sans sauvegarde')){await doBackup(false);return}
+    if(!confirm('⚠️ Effacer TOUTES les données de ce téléphone ?\n\n(année en cours, archives, code PIN)\n\nCette action est définitive.'))return;
+    if((prompt('Dernière confirmation : tapez EFFACER en majuscules')||'').trim()!=='EFFACER')return toast('Rien n’a été effacé');
     localStorage.removeItem(KEY);localStorage.removeItem(ARCH);localStorage.removeItem(PINK);db=emptyDb();toast('Tout a été effacé');replaceTo('/')};
-  app.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const a=getArchives().find(x=>x.id===b.dataset.dl);download(backupFile(a.data,a.year))});
-  app.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const all=getArchives(),a=all.find(x=>x.id===b.dataset.rs);
-    if(!confirm(`Restaurer l’archive ${a.year} ?\nLes données actuelles seront elles-mêmes archivées.`))return;
+  app.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const a=getArchives().find(x=>x.id===b.dataset.dl);saveFile(backupFile(a.data,a.year))});
+  app.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const a=getArchives().find(x=>x.id===b.dataset.rs);
+    if(!confirm(`Remettre en service l’archive ${a.year} ?\nLes données actuelles seront elles-mêmes archivées.`))return;
     archiveCurrent('Avant restauration du '+new Date().toLocaleDateString('fr-FR'));setArchives(getArchives().filter(x=>x.id!==a.id));
-    db=Object.assign(emptyDb(),a.data);save();toast('Archive restaurée');replaceTo('/')});
+    db=migrate(Object.assign(emptyDb(),a.data));save();toast('Archive restaurée');replaceTo('/')});
   app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!confirm('Supprimer définitivement cette archive du téléphone ?\n(Pensez à la télécharger avant si besoin.)'))return;setArchives(getArchives().filter(x=>x.id!==b.dataset.rm));render()});
 }
 
 /* ================= Nouvelle année ================= */
 function viewNewYear(){
-  const cls=allClasses();const[y1]=(db.schoolYear.match(/\d{4}/)||[new Date().getFullYear()]);const next=`${+y1+1}-${+y1+2}`;
-  const nextClass=c=>{const r=classRank(c);if(r<99&&r<CLASS_ORDER.length-1){const k=CLASS_ORDER[r];const rest=norm(c).toUpperCase().replace(/[\s\-_.]/g,'').slice(k.length);if(!rest)return CLASS_ORDER[r+1]}return c};
+  const lvls=uniq(db.children.map(c=>c.level)).sort(levelSort);const noLvl=db.children.filter(c=>!c.level).length;
+  const[y1]=(db.schoolYear.match(/\d{4}/)||[new Date().getFullYear()]);const next=`${+y1+1}-${+y1+2}`;
+  const nextLevel=l=>{const i=LEVELS.indexOf(l);return i===-1?l:i===LEVELS.length-1?'__rm':LEVELS[i+1]};
+  const lvlOpts=sel=>`<option value="__rm" ${sel==='__rm'?'selected':''}>❌ Quitte l’école</option>`+uniq([...LEVELS,...lvls]).map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
   layout({title:'Nouvelle année',back:true,tab:'set',body:`
-    <div class="alert info small">L’année <b>${esc(db.schoolYear)}</b> sera archivée sur le téléphone. Téléchargez aussi une sauvegarde pour la conserver ailleurs.</div>
-    <div class="panel"><h3>1. Sauvegarder l’année ${esc(db.schoolYear)}</h3><button class="btn primary" id="bk" style="margin:0 0 12px">⬇️ Télécharger la sauvegarde</button></div>
+    <div class="alert info small">À faire en fin d’année ou à la rentrée. L’année <b>${esc(db.schoolYear)}</b> est d’abord copiée dans les archives du téléphone ; rien n’est perdu.</div>
+    <div class="panel"><h3>1. Sauvegarder l’année ${esc(db.schoolYear)}</h3><p class="hint">Conseillé : gardez ce fichier hors du téléphone (ordinateur, clé USB…).</p><button class="btn primary" id="bk" style="margin:0 0 12px">💾 Enregistrer la sauvegarde</button></div>
     <form id="f">
-    <div class="panel"><h3>2. Nouvelle année</h3><div class="f"><input class="in" name="year" value="${esc(next)}" required></div></div>
+    <div class="panel"><h3>2. Nom de la nouvelle année</h3><div class="f"><input class="in" name="year" value="${esc(next)}" required></div></div>
     <div class="panel"><h3>3. Que garder ?</h3>
       <div class="checks card list" style="margin-bottom:12px">
-        <label><input type="radio" name="mode" value="keep" checked> <span>Garder les enfants et les personnes autorisées<br><span class="muted small">Les exceptions sont effacées. Vous pouvez changer les classes ci-dessous.</span></span></label>
+        <label><input type="radio" name="mode" value="keep" checked> <span>Garder les enfants et les adultes autorisés<br><span class="muted small">Les exceptions sont effacées. Les niveaux passent à l’année suivante (réglable ci-dessous).</span></span></label>
         <label><input type="radio" name="mode" value="reset"> <span>Repartir de zéro<br><span class="muted small">Liste vide. L’ancienne année reste dans les archives.</span></span></label>
       </div></div>
-    ${cls.length?`<div class="panel" id="mp"><h3>4. Passage de classe</h3>
-      <table class="mapt"><tr class="muted small"><td>Actuelle</td><td>Devient</td><td class="cb">Retirer<br>(départ)</td></tr>
-      ${cls.map((c,i)=>`<tr><td><b>${esc(c||'Sans classe')}</b> <span class="muted small">(${db.children.filter(x=>(x.className||'')===c).length})</span></td>
-        <td><input class="in" name="map${i}" value="${esc(nextClass(c))}"></td><td class="cb"><input type="checkbox" name="rm${i}" ${/^CM2/i.test(norm(c).toUpperCase())?'checked':''}></td></tr>`).join('')}</table>
-      <p class="hint">« Retirer » supprime les enfants de cette classe (ex. les CM2 qui partent au collège) et les personnes qui ne servent plus.</p><div style="height:12px"></div></div>`:''}
-    <button class="btn primary">🎒 Démarrer la nouvelle année</button></form>`});
-  document.getElementById('bk').onclick=()=>exportNow(false);
-  const f=document.getElementById('f'),mp=document.getElementById('mp');
-  f.addEventListener('change',()=>{if(mp)mp.style.display=f.mode.value==='keep'?'':'none'});
+    <div id="keepopts">
+    ${lvls.length?`<div class="panel"><h3>4. Passage de niveau</h3><p class="hint">Chaque enfant passe au niveau indiqué. « Quitte l’école » le retire de la liste (ex. les CM2 qui partent au collège).</p>
+      <table class="mapt">${lvls.map((l,i)=>`<tr><td><b>${esc(l)}</b> <span class="muted small">(${db.children.filter(x=>x.level===l).length})</span></td><td>→</td>
+        <td><select class="in" name="lv${i}">${lvlOpts(nextLevel(l))}</select></td></tr>`).join('')}</table>
+      ${noLvl?`<p class="hint">${noLvl} enfant(s) sans niveau : ils sont gardés tels quels.</p>`:''}<div style="height:12px"></div></div>`:''}
+    <div class="panel"><h3>5. Classes et maîtres</h3><p class="hint">Les enfants changent généralement de classe et de maître(sse) chaque année.</p>
+      <div class="checks card list" style="margin-bottom:12px">
+        <label><input type="radio" name="cls" value="clear" checked> <span>Effacer classes et maîtres <span class="muted small">(conseillé)</span><br><span class="muted small">Vous les complèterez à la rentrée, par exemple en réimportant la nouvelle liste Excel : les enfants déjà présents seront mis à jour.</span></span></label>
+        <label><input type="radio" name="cls" value="keep"> <span>Garder les classes et maîtres actuels</span></label>
+      </div></div>
+    </div>
+    <button class="btn primary">🎒 Démarrer l’année scolaire</button></form>`});
+  document.getElementById('bk').onclick=()=>doBackup(false);
+  const f=document.getElementById('f'),ko=document.getElementById('keepopts');
+  f.addEventListener('change',()=>{ko.style.display=f.mode.value==='keep'?'':'none'});
   f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
-    if(!db.lastBackup||daysSince(db.lastBackup)>0){if(!confirm('Vous n’avez pas téléchargé de sauvegarde aujourd’hui. Continuer quand même ?\n(Une archive sera gardée sur le téléphone.)'))return}
+    if(!db.lastBackup||daysSince(db.lastBackup)>0){if(!confirm('Vous n’avez pas enregistré de sauvegarde aujourd’hui. Continuer quand même ?\n(Une archive sera gardée dans le téléphone.)'))return}
     if(!confirm(`Démarrer l’année ${d.year} ?`))return;
     archiveCurrent('Fin d’année');
     if(d.mode==='reset'){const n=emptyDb();n.schoolYear=d.year.trim();n.lastBackup=db.lastBackup;db=n}
-    else{const map={},rm={};cls.forEach((c,i)=>{map[c]=(d['map'+i]||'').trim();rm[c]=!!d['rm'+i]});
-      db.children=db.children.filter(c=>!rm[c.className||'']).map(c=>({...c,className:map[c.className||'']}));
+    else{const map={};lvls.forEach((l,i)=>map[l]=d['lv'+i]);
+      db.children=db.children.filter(c=>!(c.level&&map[c.level]==='__rm')).map(c=>({...c,level:c.level?(map[c.level]||c.level):'',...(d.cls==='clear'?{className:'',teacher:''}:{})}));
       const ids=new Set(db.children.map(c=>c.id));db.links=db.links.filter(l=>ids.has(l.childId));db.exceptions=[];cleanupPeople();db.schoolYear=d.year.trim()}
     save();toast('Bonne rentrée ! 🎒');history.replaceState({d:0},'','#/');lastDepth=-1;render()};
 }
 
 /* ================= Import liste ================= */
+let pending=null;
 function viewImportList(){
-  layout({title:'Importer une liste',back:true,tab:'set',body:`
-    <div class="alert info small">Collez une liste d’enfants, <b>un enfant par ligne</b> : <code>Nom ; Prénom ; Classe</code><br>
-    Vous pouvez copier directement les colonnes d’un tableur (Excel, Google Sheets…).</div>
-    <form id="f"><div class="f"><textarea class="in" name="t" style="min-height:220px;font-family:ui-monospace,monospace;font-size:15px" placeholder="MARTIN ; Léo ; CP&#10;DUPONT ; Emma ; CE1&#10;…"></textarea></div>
-    <div class="f"><label class="l">Classe par défaut (si absente)</label><input class="in" name="dc" list="cls2"><datalist id="cls2">${allClasses().filter(Boolean).map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
-    <button class="btn primary">Importer</button></form>`});
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));let n=0,skip=0;
-    d.t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach((line,i)=>{
-      const sep=line.includes('\t')?'\t':line.includes(';')?';':',';const[ln,fn,cl]=line.split(sep).map(s=>(s||'').trim());
-      if(i===0&&/^nom$/i.test(norm(ln)))return;if(!ln)return;
-      if(db.children.find(x=>norm(x.lastName)===norm(ln)&&norm(x.firstName)===norm(fn))){skip++;return}
-      db.children.push({id:uid(),lastName:ln,firstName:fn||'',className:cl||d.dc.trim(),notes:''});n++});
-    save();alert(`${n} enfant(s) importé(s)${skip?`, ${skip} déjà présent(s) ignoré(s)`:''}.`);finish('/')};
+  layout({title:'Importer une liste',back:true,tab:'set',right:helpBtn('import'),body:`
+    <div class="panel"><h3>Depuis un fichier Excel</h3>
+      <p class="hint">Un tableau avec une ligne par enfant et les colonnes :<br><b>Nom | Prénom | Classe | Niveau | Maître / Maîtresse</b><br>
+      La première ligne peut contenir les titres des colonnes (dans n’importe quel ordre). Classe et Niveau sont facultatifs. Formats acceptés : <b>.xlsx</b> (Excel, Google Sheets, LibreOffice) et <b>.csv</b>.</p>
+      <button class="btn primary" id="pick" style="margin-top:0">📂 Choisir le fichier…</button>
+      <button class="btn" id="tpl">📄 Obtenir un modèle Excel à remplir</button>
+      <p class="hint">Le modèle contient seulement la ligne de titres : ajoutez une ligne par enfant, par exemple <i>MARTIN | Léo | IIB | CE1 | Mme Durand</i>.</p>
+      <p class="hint" style="margin-bottom:12px">Le fichier doit être sur le téléphone (reçu par email, dans Téléchargements, Drive, iCloud…).</p></div>
+    <details class="past"><summary>Ou coller une liste</summary>
+      <div class="panel"><p class="hint">Copiez les colonnes depuis un tableur, ou tapez un enfant par ligne :<br><code>Nom ; Prénom ; Classe ; Niveau ; Maître</code></p>
+      <textarea class="in" id="paste" style="min-height:160px;font-family:ui-monospace,monospace;font-size:15px" placeholder="MARTIN ; Léo ; IIB ; CE1 ; Mme Durand&#10;DUPONT ; Emma ; IA ; CP"></textarea>
+      <button class="btn" id="pv" style="margin-bottom:12px">Vérifier la liste</button></div></details>
+    <div id="preview"></div>`});
+  document.getElementById('pick').onclick=async()=>{
+    const f=await pickFile('.xlsx,.csv,.txt,'+XLSX_MIME+',text/csv,text/plain,application/vnd.ms-excel');if(!f)return;
+    try{showPreview(await fileToChildren(f),f.name)}catch(e){alert(e.message)}};
+  document.getElementById('tpl').onclick=()=>saveFile(templateFile());
+  document.getElementById('pv').onclick=()=>showPreview(rowsToChildren(parseDelimited(document.getElementById('paste').value)),'liste collée');
+}
+function showPreview(list,src){
+  const el=document.getElementById('preview');
+  if(!list.length){el.innerHTML=`<div class="alert no">Aucun enfant trouvé dans « ${esc(src)} ». Vérifiez que le tableau contient bien les colonnes Nom et Prénom.</div>`;return}
+  const find=o=>db.children.find(x=>norm(x.lastName)===norm(o.lastName)&&norm(x.firstName)===norm(o.firstName));
+  const nNew=list.filter(o=>!find(o)).length,nOld=list.length-nNew;
+  pending=list;
+  el.innerHTML=`<h2 class="sec">Aperçu · ${esc(src)}<span class="cnt">${list.length}</span></h2>
+    <div class="alert info small"><b>${nNew}</b> nouvel(s) enfant(s)${nOld?`, <b>${nOld}</b> déjà présent(s)`:''}.</div>
+    <div class="card pvw"><table class="pv"><tr><th></th><th>Nom</th><th>Prénom</th><th>Classe</th><th>Niveau</th><th>Maître</th></tr>
+    ${list.slice(0,100).map(o=>{const ex=find(o);return `<tr class="${ex?'upd':''}"><td>${ex?'↻':'＋'}</td><td>${esc(o.lastName)}</td><td>${esc(o.firstName)}</td><td>${esc(o.className)}</td><td>${esc(o.level)}</td><td>${esc(o.teacher)}</td></tr>`}).join('')}
+    ${list.length>100?`<tr><td colspan="6" class="muted">… et ${list.length-100} autres</td></tr>`:''}</table></div>
+    <p class="hint">＋ = sera ajouté · ↻ = existe déjà</p>
+    ${nOld?`<div class="checks card" style="margin-top:10px"><label><input type="checkbox" id="updx" checked> Mettre à jour la classe, le niveau et le maître des enfants déjà présents</label></div>`:''}
+    <button class="btn primary" id="go">Importer ${nNew} enfant(s)${nOld?' et mettre à jour':''}</button>`;
+  el.scrollIntoView({behavior:'smooth'});
+  document.getElementById('go').onclick=()=>{
+    const upd=document.getElementById('updx')?.checked;let a=0,u=0;
+    pending.forEach(o=>{const ex=find(o);
+      if(ex){if(upd){['className','level','teacher'].forEach(k=>{if(o[k])ex[k]=o[k]});u++}}
+      else{db.children.push({id:uid(),firstName:o.firstName,lastName:o.lastName,className:o.className,level:o.level,teacher:o.teacher,notes:''});a++}});
+    save();pending=null;alert(`${a} enfant(s) ajouté(s)${u?`, ${u} mis à jour`:''}.`);finish('/')};
+}
+
+/* ================= Installation ================= */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('Application installée ✅');document.querySelector('.ov')?.remove()});
+function installSteps(){
+  if(isIOS){
+    const b=iosBrowser();
+    if(b==='firefox')return `<p>Firefox sur iPhone ne permet pas l’installation. <b>Ouvrez cette page dans Safari</b> (copiez l’adresse ci-dessous), puis suivez les étapes.</p>`;
+    return `<ol class="steps">
+      <li>Touchez le bouton <span class="kbd">${sm(I.share)} Partager</span> ${b==='safari'?'en <b>bas</b> de l’écran (au centre ; sur iPad, en haut à droite)':'en <b>haut à droite</b> de la barre d’adresse'}.</li>
+      <li>Faites défiler la liste vers le bas et touchez <span class="kbd">${sm(I.addsq)} Sur l’écran d’accueil</span>.</li>
+      <li>Touchez <b>Ajouter</b> en haut à droite.</li>
+      <li>Fermez ${b==='safari'?'Safari':'le navigateur'} et ouvrez l’app <b>Assistant Garderie</b> depuis l’écran d’accueil.</li></ol>
+      <div class="alert warn small"><b>Important sur iPhone :</b> l’app installée a sa propre mémoire, séparée de Safari. Saisissez vos données <b>dans l’app installée</b> (pas dans Safari). Si vous avez déjà saisi des données ici, faites d’abord une sauvegarde (Réglages) puis restaurez-la dans l’app installée.</div>`;
+  }
+  if(isAndroid){
+    return `${installEvt?`<button class="btn primary" id="doinst" style="margin-top:0">📲 Installer maintenant</button><p class="hint" style="text-align:center">puis confirmez par « Installer ». Sinon, à la main :</p>`:''}
+      <ol class="steps">${isSamsung
+        ?`<li>Touchez le menu <span class="kbd">≡</span> en bas à droite.</li><li>Touchez <b>Ajouter page à</b>, puis <b>Écran d’accueil</b>.</li>`
+        :`<li>Touchez le menu <span class="kbd">${sm(I.dots)}</span> en haut à droite de Chrome.</li><li>Touchez <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li>`}
+      <li>Confirmez par <b>Installer</b>.</li><li>Ouvrez l’app <b>Assistant Garderie</b> depuis l’écran d’accueil.</li></ol>`;
+  }
+  return `<p>Cette application est faite pour <b>téléphone</b>. Ouvrez cette adresse sur votre téléphone (Safari sur iPhone, Chrome sur Android) :</p>`;
+}
+function showInstallSheet(){
+  const o=sheet(`<h2>📲 Installer l’application</h2>
+    <p class="small">Une fois installée, elle s’ouvre comme une vraie application depuis l’écran d’accueil, <b>fonctionne sans Internet</b>, et vos données restent dans le téléphone.</p>
+    ${installSteps()}
+    <p class="hint">Adresse à garder : <b style="word-break:break-all">${esc(location.origin+location.pathname)}</b></p>`);
+  o.querySelector('#doinst')?.addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome==='accepted')o.remove()});
+}
+
+/* ================= Aide ================= */
+function viewHelp(open){
+  const s=(id,title,body)=>`<details id="h-${id}" ${open===id?'open':''}><summary>${title}</summary><div class="bd">${body}</div></details>`;
+  layout({title:'Aide',back:true,tab:'set',body:`<div class="card help">
+    ${s('install','📲 Installer l’application',`<p>Ouvrez l’adresse de l’application sur votre téléphone, puis :</p>
+      <p><b>iPhone (Safari)</b> : bouton <span class="kbd">${sm(I.share)} Partager</span> en bas › <b>Sur l’écran d’accueil</b> › <b>Ajouter</b>.</p>
+      <p><b>Android (Chrome)</b> : menu <span class="kbd">${sm(I.dots)}</span> en haut à droite › <b>Installer l’application</b>.</p>
+      <p>Sur iPhone, l’app installée et Safari ont des mémoires séparées : utilisez toujours l’app installée.</p>
+      ${!isStandalone()?'<button class="btn" id="hinst">Voir les étapes pour ce téléphone</button>':''}`)}
+    ${s('start','👋 Premiers pas',`<p>1. Ajoutez les enfants : bouton <b>＋</b> sur l’écran Recherche, ou <b>Réglages › Importer une liste</b> depuis un fichier Excel.</p>
+      <p>2. Ouvrez la fiche d’un enfant et touchez <b>Ajouter un adulte</b> pour chaque personne autorisée (parents, grands-parents, voisins…).</p>
+      <p>3. À la sortie, tapez le nom de l’enfant <i>ou</i> de l’adulte dans la recherche pour savoir immédiatement qui peut repartir avec qui.</p>`)}
+    ${s('class','🏫 Classe, niveau et maître',`<p><b>Classe</b> : le groupe de l’enfant (IA à IJ, IIA à IIJ, IIIA à IIIJ).</p>
+      <p><b>Niveau</b> : l’année scolaire (TPS, PS, MS, GS, CP, CE1, CE2, CM1, CM2).</p>
+      <p><b>Maître / Maîtresse</b> : l’enseignant(e) de la classe. Quand vous choisissez une classe, le maître déjà connu pour cette classe est proposé automatiquement.</p>
+      <p>Sur l’écran Recherche, le bouton <b>Classes / Niveaux</b> change le regroupement de la liste. Taper « IIB » dans la recherche n’affiche que la classe IIB.</p>`)}
+    ${s('search','🔍 Rechercher',`<p>La recherche trouve les enfants (prénom, nom, classe, niveau, maître), les adultes (nom, téléphone) et les autorisations exceptionnelles à venir. Les accents et majuscules ne comptent pas.</p>
+      <p>Un adulte s’affiche en <b style="color:var(--ok)">vert</b> s’il est autorisé, en <b style="color:var(--no)">rouge</b> s’il est interdit. <b>Si un adulte n’apparaît pas, il n’est pas autorisé.</b></p>`)}
+    ${s('status','✓ Autorisé / ⛔ Interdit',`<p><b>Autorisé</b> : peut repartir avec l’enfant tous les jours.</p>
+      <p><b>Interdit</b> : ne doit en aucun cas repartir avec l’enfant (par exemple suite à une décision de justice). Il est affiché en rouge sur la fiche de l’enfant et dans la recherche.</p>
+      <p>Un même adulte peut être lié à plusieurs enfants (frères et sœurs, enfants de voisins…) : ses coordonnées ne sont saisies qu’une fois.</p>`)}
+    ${s('exc','📅 Autorisations exceptionnelles',`<p>Pour un jour précis, un adulte inhabituel vient chercher l’enfant avec l’accord des parents (ex. « Mardi 12 janvier, Julie récupère Léo, autorisé par la maman par SMS »).</p>
+      <p>Ce jour-là, un bandeau jaune s’affiche sur la fiche de l’enfant et en haut de la liste. L’onglet Exceptions affiche un badge rouge avec le nombre d’exceptions du jour.</p>`)}
+    ${s('backup','💾 Sauvegarde : où va le fichier ?',`<p><b>Sur iPhone</b> : une fenêtre de partage s’ouvre. Choisissez <b>« Enregistrer dans Fichiers »</b> puis un dossier (Sur mon iPhone, iCloud Drive…). Le fichier se retrouve dans l’app <b>Fichiers</b> 📁.</p>
+      <p><b>Sur Android</b> : « Télécharger » place le fichier dans le dossier <b>Téléchargements</b> (app Fichiers / Mes fichiers). « Envoyer » ouvre le menu de partage pour l’envoyer vers Google Drive, un email, WhatsApp…</p>
+      <p>Le fichier s’appelle <i>assistant-garderie_ANNÉE_DATE.json</i> (ou <i>.txt</i> quand il est envoyé depuis Android). Gardez-en une copie hors du téléphone.</p>`)}
+    ${s('phone','📱 Changer de téléphone / partager avec un collègue',`<p>1. Sur l’ancien téléphone : <b>Réglages › Sauvegarde</b>, envoyez-vous le fichier (email, Drive…).</p>
+      <p>2. Sur le nouveau : installez l’app, puis <b>Réglages › Restaurer une sauvegarde</b> et choisissez ce fichier.</p>
+      <p>Chaque téléphone garde ses propres données : une modification faite sur un téléphone n’apparaît pas sur l’autre tant que vous ne refaites pas une sauvegarde / restauration.</p>`)}
+    ${s('import','📊 Importer une liste Excel',`<p>Préparez un tableau avec une ligne par enfant et les colonnes <b>Nom | Prénom | Classe | Niveau | Maître / Maîtresse</b> (vous pouvez obtenir un modèle dans l’écran d’import).</p>
+      <p>Enregistrez-le en <b>.xlsx</b> ou <b>.csv</b>, mettez-le sur le téléphone (email, Drive, iCloud…), puis <b>Réglages › Importer une liste › Choisir le fichier</b>. Un aperçu s’affiche avant l’import.</p>
+      <p>Les enfants déjà présents (même nom et prénom) ne sont pas dupliqués : leur classe, niveau et maître peuvent être mis à jour — pratique à la rentrée.</p>`)}
+    ${s('year','🎒 Nouvelle année scolaire',`<p><b>Réglages › Passer à une nouvelle année</b> : l’année terminée est archivée dans le téléphone, puis vous choisissez de garder les enfants (les niveaux avancent : CP → CE1… et les CM2 sont retirés) ou de repartir de zéro.</p>
+      <p>Les archives restent consultables dans Réglages : vous pouvez les télécharger, les remettre en service ou les supprimer.</p>`)}
+    ${s('pin','🔒 Code PIN',`<p>Optionnel. Demandé à l’ouverture et après 1 minute sans utilisation. En cas d’oubli, il faut effacer les données du navigateur et restaurer une sauvegarde : gardez-en une à jour.</p>`)}
+    ${s('wipe','🗑️ Tout effacer',`<p>Dans Réglages. Une sauvegarde est d’abord proposée, puis deux confirmations sont demandées (dont taper le mot EFFACER). Tout est supprimé de ce téléphone : enfants, adultes, exceptions, archives et code PIN.</p>`)}
+    ${s('privacy','🛡️ Confidentialité',`<p>L’application ne contient que du code. Les informations sur les enfants et les adultes sont enregistrées <b>uniquement dans la mémoire de ce téléphone</b> et ne sont jamais envoyées sur Internet.</p>`)}
+  </div>`});
+  document.getElementById('hinst')?.addEventListener('click',showInstallSheet);
+  if(open)setTimeout(()=>document.getElementById('h-'+open)?.scrollIntoView({block:'start'}),50);
 }
 
 /* ================= Code PIN ================= */
@@ -652,7 +1021,7 @@ async function setupPin(){
   if(!/^\d{4,8}$/.test(p1))return alert('Le code doit contenir 4 à 8 chiffres.');
   if(prompt('Confirmez le code :')!==p1)return alert('Les codes ne correspondent pas.');
   const salt=uid();localStorage.setItem(PINK,JSON.stringify({salt,hash:await hashPin(p1,salt)}));
-  alert('Code PIN activé. Il sera demandé à l’ouverture et après 1 minute en arrière-plan.\n\n⚠️ Si vous l’oubliez, il faudra effacer les données du navigateur : gardez une sauvegarde à jour.');render();
+  alert('Code PIN activé. Il sera demandé à l’ouverture et après 1 minute sans utilisation.\n\n⚠️ Si vous l’oubliez, il faudra effacer les données du navigateur : gardez une sauvegarde à jour.');render();
 }
 function viewLock(){
   app.innerHTML=`<div class="lock">${I.lock.replace('class="i"','class="i" style="width:44px;height:44px"')}<h2 style="margin:12px 0 0">Ton Assistant Garderie</h2>
@@ -668,6 +1037,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Da
 
 /* ================= Démarrage ================= */
 render();
+/* Première visite dans le navigateur : on explique comment installer */
+if(!isStandalone()&&!locked&&!localStorage.getItem('garderie.installShown')){localStorage.setItem('garderie.installShown','1');setTimeout(showInstallSheet,600)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
