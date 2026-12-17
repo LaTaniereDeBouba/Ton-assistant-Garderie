@@ -1,6 +1,6 @@
 // Met en cache l'application pour qu'elle fonctionne hors connexion.
 // Aucune donnée personnelle ne transite ici : elles restent dans le stockage du navigateur.
-const CACHE = 'assistant-garderie-v2';
+const CACHE = 'assistant-garderie-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

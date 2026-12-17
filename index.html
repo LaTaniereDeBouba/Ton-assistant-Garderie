@@ -59,10 +59,10 @@ h2.sec .gs{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;o
 .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.no{background:var(--no-bg);color:var(--no)} .badge.warn{background:var(--warn-bg);color:var(--warn)}
 .chev{color:var(--muted);opacity:.6}
 .search{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;background:var(--bg);margin:-12px -12px 0;padding:12px 12px 6px}
-.search .box{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 10px;box-shadow:var(--shadow)}
-.search .box:focus-within{border-color:var(--brand)}
-.search input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
-.search input{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:13px 0;color:var(--ink);outline:none;min-width:0}
+.search .box,.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 10px;box-shadow:var(--shadow)}
+.search .box:focus-within,.sbox:focus-within{border-color:var(--brand)}
+.search input::-webkit-search-cancel-button,.sbox input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.search input,.sbox input{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:13px 0;color:var(--ink);outline:none;min-width:0}
 .search .clear{border:0;background:none;color:var(--muted);font-size:22px;width:36px;height:36px;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;align-items:center}
 .chips::-webkit-scrollbar{display:none}
@@ -146,6 +146,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:28
 .pv{width:100%;border-collapse:collapse;font-size:13px} .pv th,.pv td{padding:6px 6px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 .pv th{color:var(--muted);font-weight:700;border-top:0} .pv tr.upd td{color:var(--muted)}
 .pvw{overflow-x:auto}
+.pk-res{margin-top:8px} .pk-sel{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -398,7 +399,7 @@ function drawResults(){
   }
   if(toks.length){
     /* Un mot qui est exactement une classe (ex. « IIB ») ne sélectionne que cette classe */
-    const ck=kids.filter(c=>toks.every(t=>classSet.has(t)?norm(c.className)===t:norm(`${c.firstName} ${c.lastName} ${c.className} ${c.level} ${c.teacher} ${c.lastName} ${c.firstName}`).includes(t))).sort(byName);
+    const ck=kids.filter(c=>childMatch(c,toks,classSet)).sort(byName);
     const ps=db.people.filter(p=>match(norm(`${p.firstName} ${p.lastName} ${p.lastName} ${p.firstName} ${p.phone} ${telHref(p.phone)}`))).sort(byName);
     const t=todayStr();
     const ex=db.exceptions.filter(e=>e.date>=t&&match(norm(excName(e)+' '+(excPhone(e)||'')))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -522,7 +523,34 @@ function viewPersonForm(id){
 }
 
 /* ================= Autorisation (lien enfant ↔ adulte) ================= */
-function childOptions(sel,exclude=[]){return db.children.filter(c=>!exclude.includes(c.id)).sort(byName).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(fullName(c))} — ${esc(childInfo(c)||'?')}</option>`).join('')}
+function childMatch(c,toks,classSet){return toks.every(t=>classSet.has(t)?norm(c.className)===t:norm(`${c.firstName} ${c.lastName} ${c.className} ${c.level} ${c.teacher} ${c.lastName} ${c.firstName}`).includes(t))}
+/* Choix d’un enfant ou d’un adulte par recherche (au lieu d’une longue liste déroulante) */
+function picker(name,kind='child'){
+  const ph=kind==='child'?'Prénom, nom ou classe de l’enfant…':'Nom ou téléphone de l’adulte…';
+  const hint=kind==='child'?'Tapez quelques lettres, puis touchez l’enfant dans la liste.':'Tapez quelques lettres du nom pour le retrouver.';
+  return `<div class="picker"><input type="hidden" name="${name}" value=""><div class="pk-sel card" hidden></div><div class="pk-s"><div class="sbox">${I.search}<input class="pk-q" type="search" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div><div class="pk-res card list" hidden></div><p class="hint pk-h">${hint}</p></div></div>`}
+const childPicker=name=>picker(name,'child');
+function bindPicker(root,{kind='child',exclude=[],onPick,onChange,preset}={}){
+  const q=root.querySelector('.pk-q'),res=root.querySelector('.pk-res'),hid=root.querySelector('input[type=hidden]'),sel=root.querySelector('.pk-sel'),box=root.querySelector('.pk-s'),h=root.querySelector('.pk-h');
+  const classSet=new Set(allClasses().map(norm)),isC=kind==='child';
+  const get=id=>isC?getChild(id):getPerson(id);
+  const match=(x,toks)=>isC?childMatch(x,toks,classSet):(s=>toks.every(t=>s.includes(t)))(norm(`${x.firstName} ${x.lastName} ${x.lastName} ${x.firstName} ${x.phone} ${telHref(x.phone)}`));
+  const av=x=>isC?avatar(x):`<div class="av ok">${esc(initials(x).toUpperCase())}</div>`;
+  const sub=x=>isC?(childInfo(x)||'Classe non renseignée'):([x.phone,linksOfPerson(x.id).map(l=>l.c.firstName).join(', ')].filter(Boolean).join(' · ')||'—');
+  const draw=()=>{const toks=norm(q.value).split(/\s+/).filter(Boolean);
+    if(!toks.length){res.hidden=true;h.hidden=false;return}
+    const l=(isC?db.children:db.people).filter(x=>!exclude.includes(x.id)&&match(x,toks)).sort(byName);h.hidden=true;res.hidden=false;
+    res.innerHTML=l.length?l.slice(0,40).map(x=>`<button type="button" class="row tap" data-id="${x.id}">${av(x)}<div class="main"><div class="t">${esc(fullName(x))}</div><div class="s">${esc(sub(x))}</div></div><span class="chev">${I.chev}</span></button>`).join('')+(l.length>40?'<div class="row muted small">… précisez la recherche</div>':'')
+      :`<div class="row muted small">${isC?'Aucun enfant trouvé.':'Aucun adulte trouvé : remplissez simplement les champs ci-dessous.'}</div>`};
+  const select=x=>{hid.value=x.id;sel.hidden=false;box.hidden=true;
+    sel.innerHTML=`<div class="row">${av(x)}<div class="main"><div class="t">${esc(fullName(x))}</div><div class="s">${esc(sub(x))}</div></div><button type="button" class="chip pk-ch">Changer</button></div>`;
+    sel.querySelector('.pk-ch').onclick=()=>{hid.value='';sel.hidden=true;box.hidden=false;q.value='';draw();q.focus();onChange&&onChange(null)};
+    onChange&&onChange(x)};
+  q.addEventListener('input',draw);
+  res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const x=get(b.dataset.id);if(onPick)return onPick(x);select(x)});
+  if(preset){const x=get(preset);if(x)select(x)}
+}
+function fixedChild(c,name){return `<input type="hidden" name="${name}" value="${c.id}"><div class="card" style="margin-bottom:14px"><div class="row">${avatar(c)}<div class="main"><div class="t">${esc(fullName(c))}</div><div class="s">${esc(childInfo(c)||'Classe non renseignée')}</div></div></div></div>`}
 function viewLinkForm(id,q){
   const l=id?db.links.find(x=>x.id===id):null;if(id&&!l)return notFound();
   const childId=l?l.childId:q.get('child'),presetPerson=l?l.personId:q.get('person');
@@ -534,10 +562,8 @@ function viewLinkForm(id,q){
   const st=l?l.status:'ok';
   layout({title:l?'Modifier l’autorisation':'Ajouter un adulte',back:true,tab:'home',right:helpBtn('status'),body:`<form id="f" autocomplete="off">
     ${c?`<div class="alert info small">Pour <b>${esc(fullName(c))}</b> (${esc(childInfo(c)||'classe non renseignée')})</div>`:
-      `<div class="f"><label class="l">Enfant *</label><select class="in" name="childId" required><option value="">— Choisir —</option>${childOptions(null,p?db.links.filter(x=>x.personId===p.id).map(x=>x.childId):[])}</select></div>`}
-    ${!l&&!p&&others.length?`<div class="f"><label class="l">Adulte déjà enregistré ?</label><select class="in" name="existing" id="ex"><option value="">— Non, c’est un nouvel adulte —</option>
-       ${others.map(x=>`<option value="${x.id}">${esc(fullName(x))}${x.phone?' · '+esc(x.phone):''}</option>`).join('')}</select>
-       <p class="hint">Si cet adulte est déjà dans l’application (ex. une mamie qui récupère aussi un autre enfant), choisissez-le ici : pas besoin de retaper ses coordonnées.</p></div>`:''}
+      `<div class="f"><label class="l">Enfant *</label>${childPicker('childId')}</div>`}
+    ${!l&&!p&&others.length?`<div class="f"><label class="l">Adulte déjà enregistré ?</label>${picker('existing','person')}<p class="hint">Si cet adulte est déjà dans l’application (ex. une mamie qui récupère aussi un autre enfant), recherchez-le ici : pas besoin de retaper ses coordonnées. Sinon, remplissez simplement la fiche ci-dessous.</p></div>`:''}
     <fieldset id="pf" class="panel"><h3>${l||p?'Adulte':'Nouvel adulte'}</h3><div style="height:8px"></div>${personFields(p||(l?getPerson(l.personId):{}),'p_')}</fieldset>
     <div class="panel"><h3>Autorisation</h3>
       <div class="f"><div class="seg"><label class="ok"><input type="radio" name="status" value="ok" ${st!=='no'?'checked':''}>✓ Autorisé(e)</label><label class="no"><input type="radio" name="status" value="no" ${st==='no'?'checked':''}>⛔ Interdit(e)</label></div>
@@ -550,8 +576,10 @@ function viewLinkForm(id,q){
     <button class="btn primary">${I.check} Enregistrer</button>
     ${l?`<button type="button" class="btn danger" id="del">Retirer cet adulte de la fiche</button>`:''}
   </form>`});
-  const exSel=document.getElementById('ex'),pf=document.getElementById('pf');
-  if(exSel)exSel.onchange=()=>{pf.style.display=exSel.value?'none':''};
+  const pf=document.getElementById('pf');let exSel=null;
+  app.querySelectorAll('.picker').forEach(r=>{const n=r.querySelector('input[type=hidden]').name;
+    if(n==='childId')bindPicker(r,{exclude:p?db.links.filter(x=>x.personId===p.id).map(x=>x.childId):[]});
+    else{exSel=r.querySelector('input[type=hidden]');bindPicker(r,{kind:'person',exclude:[...already],onChange:x=>{pf.style.display=x?'none':''}})}});
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const d=Object.fromEntries(fd);
     const cid=c?c.id:d.childId;if(!cid)return alert('Choisissez un enfant.');
     let pid=l?l.personId:(p?p.id:d.existing);
@@ -572,14 +600,15 @@ function viewExceptions(){
   const t=todayStr(),all=[...db.exceptions].sort((a,b)=>a.date.localeCompare(b.date));
   const today=all.filter(e=>e.date===t),up=all.filter(e=>e.date>t),past=all.filter(e=>e.date<t).reverse();
   const group=list=>{const g={};list.forEach(e=>(g[e.date]??=[]).push(e));return Object.keys(g).map(d=>`<h2 class="sec">${esc(cap(relDay(d)))}</h2><div class="card list">${g[d].map(e=>exRow(e)).join('')}</div>`).join('')};
-  layout({title:'Exceptions',tab:'exc',right:helpBtn('exc'),fab:db.children.length?`<a class="fab" href="#/exception/new" aria-label="Nouvelle exception">${I.plus}</a>`:'',
+  layout({title:'Exceptions',tab:'exc',right:helpBtn('exc'),
     body:`<div class="alert info small">Une <b>autorisation exceptionnelle</b> permet à un adulte qui ne vient pas d’habitude de récupérer un enfant <b>un jour précis</b>, avec l’accord des parents. Elle s’affiche en jaune sur la fiche de l’enfant ce jour-là.</div>
+    ${db.children.length?`<div class="panel"><h3>➕ Nouvelle autorisation exceptionnelle</h3><p class="hint">Recherchez l’enfant concerné. Vous pouvez aussi l’ajouter depuis la fiche de l’enfant (bouton « Autorisation exceptionnelle »).</p>${childPicker('x')}<div style="height:12px"></div></div>`:'<div class="empty">Ajoutez d’abord des enfants.</div>'}
     <h2 class="sec warn">${I.alert} Aujourd’hui · ${esc(fmtDate(t,{weekday:'long',day:'numeric',month:'long'}))}</h2>
     ${today.length?`<div class="card list">${today.map(e=>exRow(e)).join('')}</div>`:'<div class="muted small" style="padding:0 4px">Aucune autorisation exceptionnelle aujourd’hui.</div>'}
     ${up.length?group(up):''}
-    ${!db.children.length?'<div class="empty">Ajoutez d’abord des enfants.</div>':`<a class="btn primary" href="#/exception/new" style="margin-top:20px">${I.plus} Nouvelle autorisation exceptionnelle</a>`}
     ${past.length?`<details class="past" style="margin-top:14px"><summary>Passées (${past.length})</summary><div class="card list">${past.map(e=>exRow(e)).join('')}</div>
       <button class="btn danger" id="purge">Effacer les exceptions de plus de 30 jours</button></details>`:''}`});
+  const pk=app.querySelector('.picker');if(pk)bindPicker(pk,{onPick:c=>{location.hash='#/exception/new?child='+c.id}});
   document.getElementById('purge')?.addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-30);const lim=ymd(d);const n=db.exceptions.filter(e=>e.date<lim).length;
     if(!n)return toast('Rien à effacer');if(!confirm(`Effacer ${n} exception(s) de plus de 30 jours ?`))return;db.exceptions=db.exceptions.filter(e=>e.date>=lim);save();render()});
 }
@@ -587,13 +616,13 @@ function viewExForm(id,q){
   const e=id?db.exceptions.find(x=>x.id===id):null;if(id&&!e)return notFound();
   const v=e||{childId:q.get('child')||'',date:todayStr(),personId:q.get('person')||'',name:'',phone:'',authorizedBy:'',comment:''};
   if(!db.children.length)return replaceTo('/');
+  const c0=v.childId?getChild(v.childId):null;
   layout({title:e?'Modifier l’exception':'Autorisation exceptionnelle',back:true,tab:'exc',body:`<form id="f" autocomplete="off">
-    <div class="f"><label class="l">Enfant *</label><select class="in" name="childId" required><option value="">— Choisir —</option>${childOptions(v.childId)}</select></div>
+    ${c0?fixedChild(c0,'childId'):`<div class="f"><label class="l">Enfant *</label>${childPicker('childId')}</div>`}
     <div class="f"><label class="l">Date *</label><input class="in" type="date" name="date" required value="${esc(v.date)}">
       <div class="chips" id="qd"><button type="button" class="chip" data-o="0">Aujourd’hui</button><button type="button" class="chip" data-o="1">Demain</button><button type="button" class="chip" data-o="2">Après-demain</button></div></div>
-    <div class="panel"><h3>Qui récupère l’enfant ?</h3><p class="hint">Choisissez un adulte déjà enregistré, ou tapez simplement son nom.</p>
-      <div class="f"><label class="l">Adulte déjà enregistré</label><select class="in" name="personId" id="ps"><option value="">— Autre adulte (saisir ci-dessous) —</option>
-        ${db.people.slice().sort(byName).map(p=>`<option value="${p.id}" ${p.id===v.personId?'selected':''}>${esc(fullName(p))}</option>`).join('')}</select></div>
+    <div class="panel"><h3>Qui récupère l’enfant ?</h3><p class="hint">Recherchez un adulte déjà enregistré, ou tapez simplement son nom et son téléphone plus bas.</p>
+      <div class="f"><label class="l">Adulte déjà enregistré</label>${picker('personId','person')}</div>
       <div id="free"><div class="f"><label class="l">Nom et prénom *</label><input class="in" name="name" value="${esc(v.name)}" autocapitalize="words" placeholder="ex. Julie MARTIN (maman de Léo)"></div>
       <div class="f"><label class="l">Téléphone</label><input class="in" name="phone" type="tel" inputmode="tel" value="${esc(v.phone)}"></div></div>
     </div>
@@ -602,10 +631,12 @@ function viewExForm(id,q){
     <button class="btn primary">${I.check} Enregistrer</button>
     ${e?`<button type="button" class="btn danger" id="del">Supprimer</button>`:''}
   </form>`});
-  const ps=document.getElementById('ps'),free=document.getElementById('free');
-  const upd=()=>{free.style.display=ps.value?'none':''};ps.onchange=upd;upd();
+  const free=document.getElementById('free');
+  app.querySelectorAll('.picker').forEach(r=>{const n=r.querySelector('input[type=hidden]').name;
+    if(n==='childId')bindPicker(r);else bindPicker(r,{kind:'person',preset:v.personId,onChange:x=>{free.style.display=x?'none':''}})});
   document.getElementById('qd').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;const d=new Date();d.setDate(d.getDate()+ +b.dataset.o);document.querySelector('[name=date]').value=ymd(d)};
   document.getElementById('f').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+    if(!d.childId)return alert('Choisissez l’enfant concerné.');
     if(!d.personId&&!d.name.trim())return alert('Indiquez qui récupère l’enfant.');
     const nv={childId:d.childId,date:d.date,personId:d.personId||null,name:d.personId?'':d.name.trim(),phone:d.personId?'':d.phone.trim(),authorizedBy:d.authorizedBy.trim(),comment:d.comment.trim()};
     const no=d.personId&&db.links.find(l=>l.childId===d.childId&&l.personId===d.personId&&l.status==='no');
@@ -825,7 +856,7 @@ Le code PIN cache l’app mais ne chiffre pas les données : gardez aussi le té
 Pensez à supprimer les archives des années qui ne sont plus utiles (RGPD).</div>
     <button class="btn danger" id="wipe">🗑️ Tout effacer sur ce téléphone</button>
     <p class="hint">Efface enfants, adultes, exceptions, archives et code PIN. Une sauvegarde vous est d’abord proposée, puis deux confirmations sont demandées (dont taper le mot EFFACER).</p>
-    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v2</p>`});
+    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v3</p>`});
   document.getElementById('inst')?.addEventListener('click',showInstallSheet);
   document.getElementById('yr').onclick=()=>{const y=prompt('Nom de l’année scolaire (ex. 2026-2027) :',db.schoolYear);if(y&&y.trim()){db.schoolYear=y.trim();save();render()}};
   document.getElementById('exp').onclick=()=>doBackup(false);
