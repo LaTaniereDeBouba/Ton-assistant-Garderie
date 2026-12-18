@@ -229,6 +229,17 @@ const childInfo=c=>[c.className,c.level,c.teacher].filter(Boolean).join(' · ');
 function mostCommon(a){const m={};let best='',n=0;a.forEach(x=>{m[x]=(m[x]||0)+1;if(m[x]>n){n=m[x];best=x}});return best}
 const linksOfChild=id=>db.links.filter(l=>l.childId===id).map(l=>({...l,p:getPerson(l.personId)})).filter(x=>x.p).sort((a,b)=>byName(a.p,b.p));
 const linksOfPerson=id=>db.links.filter(l=>l.personId===id).map(l=>({...l,c:getChild(l.childId)})).filter(x=>x.c).sort((a,b)=>byName(a.c,b.c));
+/* Fratrie : les enfants qui ont le même identifiant « family » sont frères et sœurs */
+const siblingsOf=c=>c&&c.family?db.children.filter(x=>x.id!==c.id&&x.family===c.family).sort(byName):[];
+function setFamily(c,ids){const m=[...ids].map(getChild).filter(x=>x&&x.id!==c.id);if(!m.length)c.family='';else{const F=uid();c.family=F;m.forEach(x=>x.family=F)}cleanupFamilies()}
+function cleanupFamilies(){const n={};db.children.forEach(c=>{if(c.family)n[c.family]=(n[c.family]||0)+1});db.children.forEach(c=>{if(c.family&&n[c.family]<2)c.family=''})}
+/* « Parent d’un autre enfant » : retrouve de quel(s) enfant(s) cet adulte est le parent */
+const PARENT_REL=['mere','pere','belle-mere','beau-pere','parent','maman','papa'];
+const isOtherParentRel=r=>norm(r).includes('autre enfant');
+function parentOfChildren(personId,exceptChild,explicit){const ids=new Set();if(explicit)ids.add(explicit);
+  db.links.forEach(x=>{if(x.personId===personId&&x.childId!==exceptChild&&PARENT_REL.includes(norm(x.relation)))ids.add(x.childId)});
+  ids.delete(exceptChild);return[...ids].map(getChild).filter(Boolean)}
+function relationText(l){if(isOtherParentRel(l.relation)){const k=parentOfChildren(l.personId,l.childId,l.parentOf);if(k.length)return'Parent de '+k.map(fullName).join(', ')}return l.relation||''}
 const excName=e=>e.personId&&getPerson(e.personId)?fullName(getPerson(e.personId)):(e.name||'?');
 const excPhone=e=>e.personId&&getPerson(e.personId)?getPerson(e.personId).phone:e.phone;
 const exOfChild=id=>db.exceptions.filter(e=>e.childId===id);
@@ -377,7 +388,7 @@ function personRow(p){
   const ok=ls.filter(l=>l.status!=='no'),no=ls.filter(l=>l.status==='no');
   const anyNo=no.length&&!ok.length;
   return `<div class="row"><div class="av ${anyNo?'no':'ok'}">${esc(initials(p).toUpperCase())}</div><a class="main" href="#/person/${p.id}"><div class="t">${esc(fullName(p))}</div>
-    ${ok.length?`<div class="s" style="color:var(--ok)">✓ Peut récupérer : ${ok.map(l=>esc(l.c.firstName)+(l.relation?` <span class="muted">(${esc(l.relation)})</span>`:'')).join(', ')}</div>`:''}
+    ${ok.length?`<div class="s" style="color:var(--ok)">✓ Peut récupérer : ${ok.map(l=>esc(l.c.firstName)+(l.relation?` <span class="muted">(${esc(relationText(l))})</span>`:'')).join(', ')}</div>`:''}
     ${no.length?`<div class="s" style="color:var(--no);font-weight:600">⛔ INTERDIT pour : ${no.map(l=>esc(l.c.firstName)).join(', ')}</div>`:''}
     ${!ls.length?'<div class="s">Aucun enfant associé</div>':''}</a>${phoneBtns(p.phone,true)}</div>`;
 }
@@ -429,9 +440,10 @@ function viewChild(id){
   const t=todayStr(),ex=exOfChild(id).sort((a,b)=>a.date.localeCompare(b.date));
   const today=ex.filter(e=>e.date===t),up=ex.filter(e=>e.date>t),past=ex.filter(e=>e.date<t).reverse();
   const lrow=l=>`<div class="row"><div class="av ${l.status==='no'?'no':'ok'}">${esc(initials(l.p).toUpperCase())}</div>
-     <a class="main" href="#/person/${l.p.id}"><div class="t">${esc(fullName(l.p))}</div><div class="s">${esc(l.relation||'—')}${l.p.phone?' · '+esc(l.p.phone):''}</div>
+     <a class="main" href="#/person/${l.p.id}"><div class="t">${esc(fullName(l.p))}</div><div class="s">${esc(relationText(l)||'—')}${l.p.phone?' · '+esc(l.p.phone):''}</div>
      ${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
      ${l.status==='no'?'':phoneBtns(l.p.phone)}<a class="icon-btn" style="background:none;color:var(--muted)" href="#/link/${l.id}" aria-label="Modifier l’autorisation">${I.edit}</a></div>`;
+  const sibs=siblingsOf(c);
   layout({title:c.firstName,back:true,tab:'home',right:`<a class="hbtn" href="#/child/${id}/edit" aria-label="Modifier">${I.edit}</a>`,
     body:`<div class="hero">${avatar(c)}<div><div class="n">${esc(fullName(c))}</div><div class="c">${c.className?'Classe '+esc(c.className):'Classe non renseignée'}${c.level?' · '+esc(c.level):''}</div>
       ${c.teacher?`<div class="c" style="font-weight:500">👩‍🏫 ${esc(c.teacher)}</div>`:''}</div></div>
@@ -446,6 +458,9 @@ function viewChild(id){
     <h2 class="sec warn">${I.cal} Autorisations exceptionnelles</h2>
     ${up.length||today.length?`<div class="card list">${[...today,...up].map(e=>exRow(e,false)).join('')}</div>`:'<div class="muted small" style="padding:0 4px">Aucune à venir. Une exception = une personne inhabituelle autorisée pour un jour précis.</div>'}
     <a class="btn ghost" href="#/exception/new?child=${id}">${I.plus} Autorisation exceptionnelle</a>
+    <h2 class="sec">👫 Frères et sœurs<span class="cnt">${sibs.length||''}</span></h2>
+    ${sibs.length?`<div class="card list">${sibs.map(s=>`<a class="row tap" href="#/child/${s.id}">${avatar(s)}<div class="main"><div class="t">${esc(fullName(s))}</div><div class="s">${esc(childInfo(s)||'Classe non renseignée')}</div></div><span class="chev">${I.chev}</span></a>`).join('')}</div>`
+      :`<div class="muted small" style="padding:0 4px">Aucun frère ou sœur relié. <a href="#/child/${id}/edit">Les ajouter</a> (bouton ✏️ en haut) permet de retrouver plus vite les adultes de la famille.</div>`}
     ${past.length?`<details class="past"><summary>Passées (${past.length})</summary><div class="card list">${past.map(e=>exRow(e,false)).join('')}</div></details>`:''}`});
 }
 function selectOpts(list,sel,emptyText,extraList){
@@ -466,26 +481,41 @@ function viewChildForm(id){
       <div class="f"><label class="l">Maître / Maîtresse</label><input class="in" name="teacher" list="tch" value="${esc(c.teacher)}" placeholder="ex. Mme Durand" autocapitalize="words">
         <datalist id="tch">${allTeachers().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
         <p class="hint" id="tchh">Se remplit tout seul si un autre enfant de la même classe a déjà un maître ou une maîtresse.</p></div>
+      <div class="f"><label class="l">👫 Frères et sœurs (inscrits à la garderie)</label>
+        <div id="sibs"></div><div id="sibsug"></div>${childPicker('sibpick')}
+        <p class="hint">Une fois reliés, les adultes déjà autorisés pour les frères et sœurs vous sont proposés quand vous ajoutez un adulte, et une autorisation peut être appliquée à toute la fratrie en une fois.</p></div>
       <div class="f"><label class="l">Remarques</label><textarea class="in" name="notes" placeholder="Infos utiles (garde alternée, allergies, consignes…)">${esc(c.notes)}</textarea>
         <p class="hint">Affiché en haut de la fiche de l’enfant.</p></div>
       <button class="btn primary">${I.check} Enregistrer</button>
       ${id?`<button type="button" class="btn danger" id="del">Supprimer cet enfant</button>`:''}
     </form>`});
   const f=document.getElementById('f');
+  const sibSet=new Set(siblingsOf(c).map(x=>x.id));
+  const drawSibs=()=>{
+    const list=[...sibSet].map(getChild).filter(Boolean).sort(byName);
+    document.getElementById('sibs').innerHTML=list.length?`<div class="card list" style="margin-bottom:8px">${list.map(x=>`<div class="row">${avatar(x)}<div class="main"><div class="t">${esc(fullName(x))}</div><div class="s">${esc(childInfo(x)||'—')}</div></div><button type="button" class="chip" data-rm="${x.id}">Retirer</button></div>`).join('')}</div>`:'';
+    const ln=norm(f.lastName.value);
+    const sug=ln?db.children.filter(x=>x.id!==id&&!sibSet.has(x.id)&&norm(x.lastName)===ln).sort(byName):[];
+    document.getElementById('sibsug').innerHTML=sug.length?`<div class="alert info small" style="margin:0 0 8px">Même nom de famille : ${sug.map(x=>`<button type="button" class="chip" style="margin:4px 4px 0 0" data-add="${x.id}">＋ ${esc(x.firstName)} <span class="muted">(${esc(x.className||x.level||'?')})</span></button>`).join('')}</div>`:''};
+  const addSib=x=>{if(!x||x.id===id)return;sibSet.add(x.id);siblingsOf(x).forEach(y=>{if(y.id!==id)sibSet.add(y.id)});drawSibs()};
+  f.addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),a=e.target.closest('[data-add]');if(r){sibSet.delete(r.dataset.rm);drawSibs()}if(a)addSib(getChild(a.dataset.add))});
+  f.lastName.addEventListener('input',drawSibs);
+  const spk=f.querySelector('.picker');bindPicker(spk,{exclude:id?[id]:[],onPick:x=>{addSib(x);const q=spk.querySelector('.pk-q');q.value='';q.dispatchEvent(new Event('input'))}});
+  drawSibs();
   f.classe.onchange=()=>{const cl=f.classe.value;if(!cl)return;const same=db.children.filter(x=>x.id!==id&&x.className===cl);
     if(!f.teacher.value.trim()){const t=mostCommon(same.map(x=>x.teacher).filter(Boolean));if(t){f.teacher.value=t;toast('Maître(sse) de la classe '+cl+' : '+t)}}
     if(!f.level.value){const lv=uniq(same.map(x=>x.level));if(lv.length===1)f.level.value=lv[0]}};
   f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
     const v={firstName:d.firstName.trim(),lastName:d.lastName.trim(),className:d.classe,level:d.level,teacher:d.teacher.trim(),notes:d.notes.trim()};
-    if(id){Object.assign(c,v);save();finish('/child/'+id)}
+    if(id){Object.assign(c,v);setFamily(c,sibSet);save();finish('/child/'+id)}
     else{const dup=db.children.find(x=>norm(x.firstName)===norm(v.firstName)&&norm(x.lastName)===norm(v.lastName));
       if(dup&&!confirm(`${fullName(dup)} existe déjà. Créer quand même ?`))return;
-      const n={id:uid(),...v};db.children.push(n);save();replaceTo('/child/'+n.id)}};
+      const n={id:uid(),...v,family:''};db.children.push(n);setFamily(n,sibSet);save();replaceTo('/child/'+n.id)}};
   if(id)document.getElementById('del').onclick=()=>{if(!confirm(`Supprimer ${fullName(c)} et toutes ses autorisations ?`))return;
     db.children=db.children.filter(x=>x.id!==id);db.links=db.links.filter(l=>l.childId!==id);db.exceptions=db.exceptions.filter(x=>x.childId!==id);
     cleanupPeople();save();toast('Enfant supprimé');finish2('/')};
 }
-function cleanupPeople(){const used=new Set([...db.links.map(l=>l.personId),...db.exceptions.map(e=>e.personId).filter(Boolean)]);db.people=db.people.filter(p=>used.has(p.id))}
+function cleanupPeople(){cleanupFamilies();const used=new Set([...db.links.map(l=>l.personId),...db.exceptions.map(e=>e.personId).filter(Boolean)]);db.people=db.people.filter(p=>used.has(p.id))}
 
 /* ================= Fiche adulte ================= */
 function viewPerson(id){
@@ -493,7 +523,8 @@ function viewPerson(id){
   const ls=linksOfPerson(id),t=todayStr();
   const ex=db.exceptions.filter(e=>e.personId===id&&e.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
   layout({title:fullName(p),back:true,tab:'home',right:`<a class="hbtn" href="#/person/${id}/edit" aria-label="Modifier">${I.edit}</a>`,
-    body:`<div class="hero"><div class="av ok">${esc(initials(p).toUpperCase())}</div><div><div class="n">${esc(fullName(p))}</div></div></div>
+    body:`<div class="hero"><div class="av ok">${esc(initials(p).toUpperCase())}</div><div><div class="n">${esc(fullName(p))}</div>
+      ${(k=>k.length?`<div class="c">👪 Parent de ${k.map(x=>`<a href="#/child/${x.id}">${esc(fullName(x))}</a>`).join(', ')}</div>`:'')(uniq([...parentOfChildren(id,null),...ls.map(l=>l.parentOf&&getChild(l.parentOf)).filter(Boolean)]))}</div></div>
     <div class="card kv" style="margin-top:12px">
       <div><span class="k">Téléphone</span><span class="v">${p.phone?esc(p.phone):'<span class="muted">—</span>'}</span>${phoneBtns(p.phone)}</div>
       <div><span class="k">Email</span><span class="v">${p.email?esc(p.email):'<span class="muted">—</span>'}</span>${p.email?`<a class="icon-btn" href="mailto:${esc(p.email)}" aria-label="Email">${I.mail}</a>`:''}</div>
@@ -501,7 +532,7 @@ function viewPerson(id){
     </div>
     <h2 class="sec">Enfants concernés<span class="cnt">${ls.length}</span></h2>
     ${ls.length?`<div class="card list">${ls.map(l=>`<div class="row">${avatar(l.c)}<a class="main" href="#/child/${l.c.id}"><div class="t">${esc(fullName(l.c))}</div>
-      <div class="s">${esc(childInfo(l.c)||'—')}${l.relation?' · '+esc(l.relation):''}</div>${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
+      <div class="s">${esc(childInfo(l.c)||'—')}${l.relation?' · '+esc(relationText(l)):''}</div>${l.comment?`<div class="s2">${esc(l.comment)}</div>`:''}</a>
       ${l.status==='no'?'<span class="badge no">⛔ INTERDIT</span>':'<span class="badge ok">✓ Autorisé</span>'}
       <a class="icon-btn" style="background:none;color:var(--muted)" href="#/link/${l.id}" aria-label="Modifier">${I.edit}</a></div>`).join('')}</div>`:'<div class="muted small">Aucun enfant.</div>'}
     <a class="btn ghost" href="#/link/new?person=${id}">${I.plus} Associer à un autre enfant</a>
@@ -552,6 +583,7 @@ function bindPicker(root,{kind='child',exclude=[],onPick,onChange,preset}={}){
   q.addEventListener('input',draw);
   res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const x=get(b.dataset.id);if(onPick)return onPick(x);select(x)});
   if(preset){const x=get(preset);if(x)select(x)}
+  return{select};
 }
 function fixedChild(c,name){return `<input type="hidden" name="${name}" value="${c.id}"><div class="card" style="margin-bottom:14px"><div class="row">${avatar(c)}<div class="main"><div class="t">${esc(fullName(c))}</div><div class="s">${esc(childInfo(c)||'Classe non renseignée')}</div></div></div></div>`}
 function viewLinkForm(id,q){
@@ -560,29 +592,43 @@ function viewLinkForm(id,q){
   const c=childId?getChild(childId):null;
   const p=presetPerson?getPerson(presetPerson):null;
   const already=c?new Set(db.links.filter(x=>x.childId===c.id).map(x=>x.personId)):new Set();
-  const siblings=c?db.children.filter(x=>x.id!==c.id&&norm(x.lastName)===norm(c.lastName)):[];
+  const famSibs=siblingsOf(c);
+  const nameSibs=c?db.children.filter(x=>x.id!==c.id&&!famSibs.includes(x)&&norm(x.lastName)===norm(c.lastName)):[];
+  /* Adultes déjà liés aux frères et sœurs, pas encore à cet enfant */
+  const sugg=[];if(!l&&!p)famSibs.forEach(s=>linksOfChild(s.id).forEach(x=>{if(!already.has(x.personId)&&!sugg.some(y=>y.personId===x.personId))sugg.push({...x,c:s})}));
   const others=db.people.filter(x=>!already.has(x.id)).sort(byName);
   const st=l?l.status:'ok';
   layout({title:l?'Modifier l’autorisation':'Ajouter un adulte',back:true,tab:'home',right:helpBtn('status'),body:`<form id="f" autocomplete="off">
     ${c?`<div class="alert info small">Pour <b>${esc(fullName(c))}</b> (${esc(childInfo(c)||'classe non renseignée')})</div>`:
       `<div class="f"><label class="l">Enfant *</label>${childPicker('childId')}</div>`}
-    ${!l&&!p&&others.length?`<div class="f"><label class="l">Adulte déjà enregistré ?</label>${picker('existing','person')}<p class="hint">Si cet adulte est déjà dans l’application (ex. une mamie qui récupère aussi un autre enfant), recherchez-le ici : pas besoin de retaper ses coordonnées. Sinon, remplissez simplement la fiche ci-dessous.</p></div>`:''}
+    ${sugg.length?`<div class="f"><label class="l">👫 Adultes des frères et sœurs</label><div class="card list">${sugg.map(x=>`<button type="button" class="row tap" data-sp="${x.id}"><div class="av ${x.status==='no'?'no':'ok'}">${esc(initials(x.p).toUpperCase())}</div><div class="main"><div class="t">${esc(fullName(x.p))}</div><div class="s">${esc(relationText(x)||'—')} de ${esc(x.c.firstName)}${x.status==='no'?' · <b style="color:var(--no)">INTERDIT</b>':''}</div></div><span class="chip">Choisir</span></button>`).join('')}</div>
+      <p class="hint">Appuyez sur un nom pour le reprendre avec le même lien et la même autorisation (modifiables ensuite).</p></div>`:''}
+    ${!l&&!p&&others.length?`<div class="f"><label class="l">${sugg.length?'Autre adulte déjà enregistré ?':'Adulte déjà enregistré ?'}</label>${picker('existing','person')}<p class="hint">Si cet adulte est déjà dans l’application (ex. une mamie qui récupère aussi un autre enfant), recherchez-le ici : pas besoin de retaper ses coordonnées. Sinon, remplissez simplement la fiche ci-dessous.</p></div>`:''}
     <fieldset id="pf" class="panel"><h3>${l||p?'Adulte':'Nouvel adulte'}</h3><div style="height:8px"></div>${personFields(p||(l?getPerson(l.personId):{}),'p_')}</fieldset>
     <div class="panel"><h3>Autorisation</h3>
       <div class="f"><div class="seg"><label class="ok"><input type="radio" name="status" value="ok" ${st!=='no'?'checked':''}>✓ Autorisé(e)</label><label class="no"><input type="radio" name="status" value="no" ${st==='no'?'checked':''}>⛔ Interdit(e)</label></div>
         <p class="hint"><b>Autorisé</b> : peut repartir avec l’enfant tous les jours.<br><b>Interdit</b> : ne doit en aucun cas repartir avec l’enfant (ex. décision de justice). Il apparaîtra en rouge partout.</p></div>
       <div class="f"><label class="l">Lien avec l’enfant</label><input class="in" name="relation" list="rel" value="${esc(l?l.relation:'')}" placeholder="Mère, Grand-père, Voisine…">
         <datalist id="rel">${RELATIONS.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
+      <div class="f" id="pofw" ${isOtherParentRel(l?l.relation:'')?'':'hidden'}><label class="l">Parent de quel enfant ?</label>${picker('parentOf','child')}
+        <p class="hint">Facultatif si cet adulte est déjà enregistré comme mère ou père d’un enfant : c’est retrouvé automatiquement. La fiche affichera « Parent de … ».</p></div>
       <div class="f"><label class="l">Remarque pour cet enfant</label><input class="in" name="comment" value="${esc(l?l.comment:'')}" placeholder="ex. seulement le mercredi"></div>
     </div>
-    ${!l&&siblings.length?`<div class="panel"><h3>Valable aussi pour</h3><p class="hint">Enfants portant le même nom (frères et sœurs ?). Décochez si ce n’est pas le cas.</p><div class="checks card list" style="margin-bottom:12px">${siblings.map(s=>`<label><input type="checkbox" name="sib" value="${s.id}" checked> ${esc(fullName(s))} <span class="muted small">(${esc(childInfo(s)||'—')})</span></label>`).join('')}</div></div>`:''}
+    ${!l&&(famSibs.length||nameSibs.length)?`<div class="panel"><h3>Valable aussi pour</h3><p class="hint">Cochez les autres enfants pour lesquels cette autorisation s’applique aussi.</p><div class="checks card list" style="margin-bottom:12px">${famSibs.map(s=>`<label><input type="checkbox" name="sib" value="${s.id}" checked> ${esc(fullName(s))} <span class="muted small">(frère/sœur · ${esc(childInfo(s)||'—')})</span></label>`).join('')}${nameSibs.map(s=>`<label><input type="checkbox" name="sib" value="${s.id}"> ${esc(fullName(s))} <span class="muted small">(même nom · ${esc(childInfo(s)||'—')})</span></label>`).join('')}</div></div>`:''}
     <button class="btn primary">${I.check} Enregistrer</button>
     ${l?`<button type="button" class="btn danger" id="del">Retirer cet adulte de la fiche</button>`:''}
   </form>`});
-  const pf=document.getElementById('pf');let exSel=null;
+  const pf=document.getElementById('pf'),fm=document.getElementById('f');let exSel=null,exPk=null,pofPk=null;
   app.querySelectorAll('.picker').forEach(r=>{const n=r.querySelector('input[type=hidden]').name;
     if(n==='childId')bindPicker(r,{exclude:p?db.links.filter(x=>x.personId===p.id).map(x=>x.childId):[]});
-    else{exSel=r.querySelector('input[type=hidden]');bindPicker(r,{kind:'person',exclude:[...already],onChange:x=>{pf.style.display=x?'none':''}})}});
+    else if(n==='parentOf')pofPk=bindPicker(r,{exclude:c?[c.id]:[],preset:l&&l.parentOf});
+    else{exSel=r.querySelector('input[type=hidden]');exPk=bindPicker(r,{kind:'person',exclude:[...already],onChange:x=>{pf.style.display=x?'none':''}})}});
+  const pofw=document.getElementById('pofw');
+  fm.relation.addEventListener('input',()=>{pofw.hidden=!isOtherParentRel(fm.relation.value)});
+  fm.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b||!exPk)return;const x=sugg.find(y=>y.id===b.dataset.sp);
+    exPk.select(x.p);fm.relation.value=x.relation||'';fm.querySelector(`input[name=status][value=${x.status==='no'?'no':'ok'}]`).checked=true;
+    pofw.hidden=!isOtherParentRel(fm.relation.value);if(x.parentOf&&pofPk)pofPk.select(getChild(x.parentOf));
+    exSel.closest('.f').scrollIntoView({behavior:'smooth',block:'center'});toast(fullName(x.p)+' choisi(e)')});
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const d=Object.fromEntries(fd);
     const cid=c?c.id:d.childId;if(!cid)return alert('Choisissez un enfant.');
     let pid=l?l.personId:(p?p.id:d.existing);
@@ -591,7 +637,8 @@ function viewLinkForm(id,q){
       else{const dup=db.people.find(x=>norm(x.firstName)===norm(v.firstName)&&norm(x.lastName)===norm(v.lastName));
         if(dup&&confirm(`${fullName(dup)} existe déjà${dup.phone?' ('+dup.phone+')':''}. Utiliser cette fiche existante ?`))pid=dup.id;
         else{const np={id:uid(),...v};db.people.push(np);pid=np.id}}}
-    const lv={status:d.status==='no'?'no':'ok',relation:(d.relation||'').trim(),comment:(d.comment||'').trim()};
+    const rel=(d.relation||'').trim();
+    const lv={status:d.status==='no'?'no':'ok',relation:rel,comment:(d.comment||'').trim(),parentOf:isOtherParentRel(rel)?(d.parentOf||''):''};
     if(l)Object.assign(l,lv);
     else{[cid,...fd.getAll('sib')].forEach(k=>{const ex=db.links.find(x=>x.childId===k&&x.personId===pid);if(ex)Object.assign(ex,lv);else db.links.push({id:uid(),childId:k,personId:pid,...lv})})}
     save();toast('Enregistré');finish('/child/'+cid)};
@@ -859,7 +906,7 @@ Le code PIN cache l’app mais ne chiffre pas les données : gardez aussi le té
 Pensez à supprimer les archives des années qui ne sont plus utiles (RGPD).</div>
     <button class="btn danger" id="wipe">🗑️ Tout effacer sur ce téléphone</button>
     <p class="hint">Efface enfants, adultes, exceptions, archives et code PIN. Une sauvegarde vous est d’abord proposée, puis deux confirmations sont demandées (dont taper le mot EFFACER).</p>
-    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v4</p>`});
+    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v5</p>`});
   document.getElementById('inst')?.addEventListener('click',showInstallSheet);
   document.getElementById('yr').onclick=()=>{const y=prompt('Nom de l’année scolaire (ex. 2026-2027) :',db.schoolYear);if(y&&y.trim()){db.schoolYear=y.trim();save();render()}};
   document.getElementById('exp').onclick=()=>doBackup(false);
@@ -1015,6 +1062,9 @@ function viewHelp(open){
       <p><b>Niveau</b> : l’année scolaire (TPS, PS, MS, GS, CP, CE1, CE2, CM1, CM2).</p>
       <p><b>Maître / Maîtresse</b> : l’enseignant(e) de la classe. Quand vous choisissez une classe, le maître déjà connu pour cette classe est proposé automatiquement.</p>
       <p>Sur l’écran Recherche, le bouton <b>Classes / Niveaux</b> change le regroupement de la liste. Taper « IIB » dans la recherche n’affiche que la classe IIB.</p>`)}
+    ${s('family','👫 Frères et sœurs',`<p>Sur la fiche d’un enfant, bouton ✏️ puis <b>Frères et sœurs</b> : recherchez le frère ou la sœur (les enfants portant le même nom sont proposés). Il suffit de le faire une fois : la fratrie apparaît sur la fiche de chacun.</p>
+      <p>Ensuite, quand vous ajoutez un adulte, ceux déjà autorisés pour les frères et sœurs sont proposés en premier, et l’autorisation peut être appliquée à toute la fratrie.</p>`)}
+    ${s('parent','👪 « Parent d’un autre enfant »',`<p>Choisissez ce lien pour le papa ou la maman d’un camarade. L’application retrouve automatiquement de quel enfant il est le parent (s’il est enregistré comme Mère ou Père d’un enfant) ou vous laisse l’indiquer, et affiche « Parent de … » sur la fiche.</p>`)}
     ${s('search','🔍 Rechercher',`<p>La recherche trouve les enfants (prénom, nom, classe, niveau, maître), les adultes (nom, téléphone) et les autorisations exceptionnelles à venir. Les accents et majuscules ne comptent pas.</p>
       <p>Un adulte s’affiche en <b style="color:var(--ok)">vert</b> s’il est autorisé, en <b style="color:var(--no)">rouge</b> s’il est interdit. <b>Si un adulte n’apparaît pas, il n’est pas autorisé.</b></p>`)}
     ${s('status','✓ Autorisé / ⛔ Interdit',`<p><b>Autorisé</b> : peut repartir avec l’enfant tous les jours.</p>
