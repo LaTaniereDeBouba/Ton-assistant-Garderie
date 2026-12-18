@@ -27,6 +27,9 @@
   --shadow:none;}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
+/* Pas de sélection du texte (évite la recherche Google / « Rechercher » au toucher) sauf dans les champs de saisie */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
   padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #app{max-width:600px;margin:0 auto;min-height:100vh}
@@ -527,7 +530,7 @@ function childMatch(c,toks,classSet){return toks.every(t=>classSet.has(t)?norm(c
 /* Choix d’un enfant ou d’un adulte par recherche (au lieu d’une longue liste déroulante) */
 function picker(name,kind='child'){
   const ph=kind==='child'?'Prénom, nom ou classe de l’enfant…':'Nom ou téléphone de l’adulte…';
-  const hint=kind==='child'?'Tapez quelques lettres, puis touchez l’enfant dans la liste.':'Tapez quelques lettres du nom pour le retrouver.';
+  const hint=kind==='child'?'Tapez quelques lettres, puis appuyez sur le nom de l’enfant.':'Tapez quelques lettres, puis appuyez sur le nom de l’adulte.';
   return `<div class="picker"><input type="hidden" name="${name}" value=""><div class="pk-sel card" hidden></div><div class="pk-s"><div class="sbox">${I.search}<input class="pk-q" type="search" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div><div class="pk-res card list" hidden></div><p class="hint pk-h">${hint}</p></div></div>`}
 const childPicker=name=>picker(name,'child');
 function bindPicker(root,{kind='child',exclude=[],onPick,onChange,preset}={}){
@@ -856,7 +859,7 @@ Le code PIN cache l’app mais ne chiffre pas les données : gardez aussi le té
 Pensez à supprimer les archives des années qui ne sont plus utiles (RGPD).</div>
     <button class="btn danger" id="wipe">🗑️ Tout effacer sur ce téléphone</button>
     <p class="hint">Efface enfants, adultes, exceptions, archives et code PIN. Une sauvegarde vous est d’abord proposée, puis deux confirmations sont demandées (dont taper le mot EFFACER).</p>
-    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v3</p>`});
+    <p class="muted small" style="text-align:center;margin-top:20px">Ton Assistant Garderie · v4</p>`});
   document.getElementById('inst')?.addEventListener('click',showInstallSheet);
   document.getElementById('yr').onclick=()=>{const y=prompt('Nom de l’année scolaire (ex. 2026-2027) :',db.schoolYear);if(y&&y.trim()){db.schoolYear=y.trim();save();render()}};
   document.getElementById('exp').onclick=()=>doBackup(false);
